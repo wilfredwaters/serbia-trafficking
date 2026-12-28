@@ -1,0 +1,580 @@
+country,continent,region,year,trafficking,smuggling
+Afghanistan,Asia,Southern Asia,2021,8.5,8
+Afghanistan,Asia,Southern Asia,2023,9,9.5
+Afghanistan,Asia,Southern Asia,2025,9,9
+Albania,Europe,Central & Eastern Europe,2021,5,6.5
+Albania,Europe,Central & Eastern Europe,2023,5,6
+Albania,Europe,Central & Eastern Europe,2025,5.5,6
+Algeria,Africa,North Africa,2021,4.5,6.5
+Algeria,Africa,North Africa,2023,4,7
+Algeria,Africa,North Africa,2025,4,7.5
+Andorra,Europe,Western Europe,2021,2.5,3
+Andorra,Europe,Western Europe,2023,2.5,3
+Andorra,Europe,Western Europe,2025,1.5,1.5
+Angola,Africa,Central Africa,2021,6,4
+Angola,Africa,Central Africa,2023,6.5,5
+Angola,Africa,Central Africa,2025,6,5
+Antigua and Barbuda,Americas,Caribbean ,2021,4,2
+Antigua and Barbuda,Americas,Caribbean & Central,2023,4,2
+Antigua and Barbuda,Americas,Caribbean,2025,4,3
+Argentina,Americas,South America,2021,4,3
+Argentina,Americas,South America,2023,5,3.5
+Argentina,Americas,South America,2025,5,3.5
+Armenia,Asia,Central Asia and the Caucasus,2021,3.5,2
+Armenia,Asia,Central Asia and the Caucasus,2023,3,1.5
+Armenia,Asia,Central Asia and the Caucasus,2025,3.5,1.5
+Australia,Oceania,Australia and New Zealand,2021,3.5,3
+Australia,Oceania,Australia and New Zealand,2023,3.5,2.5
+Australia,Oceania,Australia and New Zealand,2025,3.5,2.5
+Austria,Europe,Western Europe,2021,4.5,5
+Austria,Europe,Western Europe,2023,4.5,6
+Austria,Europe,Western Europe,2025,4.5,6.5
+Azerbaijan,Asia,Central Asia and the Caucasus,2021,4.5,3
+Azerbaijan,Asia,Central Asia and the Caucasus,2023,4.5,3
+Azerbaijan,Asia,Central Asia and the Caucasus,2025,4.5,3
+Bahamas,Americas,Caribbean ,2021,4.5,5
+Bahamas,Americas,Caribbean & Central,2023,5,5.5
+Bahamas,Americas,Caribbean,2025,5,5.5
+Bahrain,Asia,Western Asia,2021,7.5,5.5
+Bahrain,Asia,Western Asia,2023,8,5.5
+Bahrain,Asia,Western Asia,2025,8,4.5
+Bangladesh,Asia,Southern Asia,2021,8,6
+Bangladesh,Asia,Southern Asia,2023,8,6.5
+Bangladesh,Asia,Southern Asia,2025,8,7
+Barbados,Americas,Caribbean ,2021,3.5,2
+Barbados,Americas,Caribbean & Central,2023,4,2
+Barbados,Americas,Caribbean,2025,4,2.5
+Belarus,Europe,Central & Eastern Europe,2021,7,5.5
+Belarus,Europe,Central & Eastern Europe,2023,7,7.5
+Belarus,Europe,Central & Eastern Europe,2025,7,7.5
+Belgium,Europe,Western Europe,2021,5,5.5
+Belgium,Europe,Western Europe,2023,5,6
+Belgium,Europe,Western Europe,2025,5.5,6.5
+Belize,Americas,Central America,2021,5,5
+Belize,Americas,Caribbean & Central,2023,5.5,6
+Belize,Americas,Central America,2025,5.5,6.5
+Benin,Africa,West Africa,2021,6,4
+Benin,Africa,West Africa,2023,6.5,4
+Benin,Africa,West Africa,2025,6,4.5
+Bhutan,Asia,Southern Asia,2021,5,3
+Bhutan,Asia,Southern Asia,2023,6,5
+Bhutan,Asia,Southern Asia,2025,6,4.5
+Bolivia,Americas,South America,2021,5,2
+Bolivia,Americas,South America,2023,5,4
+Bolivia,Americas,South America,2025,5.5,4
+Bosnia and Herzegovina,Europe,Central & Eastern Europe,2021,5.5,7
+Bosnia and Herzegovina,Europe,Central & Eastern Europe,2023,5.5,6.5
+Bosnia and Herzegovina,Europe,Central & Eastern Europe,2025,5.5,6.5
+Botswana,Africa,Southern Africa,2021,4.5,3
+Botswana,Africa,Southern Africa,2023,4.5,3.5
+Botswana,Africa,Southern Africa,2025,4,3.5
+Brazil,Americas,South America,2021,5,4
+Brazil,Americas,South America,2023,6,5.5
+Brazil,Americas,South America,2025,6.5,6
+Brunei,Asia,South-Eastern Asia,2021,4.5,4
+Brunei,Asia,South-Eastern Asia,2023,5,4
+Brunei,Asia,South-Eastern Asia,2025,5,4
+Bulgaria,Europe,Central & Eastern Europe,2021,6,5
+Bulgaria,Europe,Central & Eastern Europe,2023,5,5.5
+Bulgaria,Europe,Central & Eastern Europe,2025,5,5.5
+Burkina Faso,Africa,West Africa,2021,6,4
+Burkina Faso,Africa,West Africa,2023,7,4.5
+Burkina Faso,Africa,West Africa,2025,7,4
+Burundi,Africa,Central Africa,2021,8.5,5.5
+Burundi,Africa,Central Africa,2023,8.5,6.5
+Burundi,Africa,Central Africa,2025,8.5,5.5
+Cabo Verde,Africa,West Africa,2021,4.5,2
+Cabo Verde,Africa,West Africa,2023,4.5,2
+Cabo Verde,Africa,West Africa,2025,4.5,2.5
+Cambodia,Asia,South-Eastern Asia,2021,7.5,6.5
+Cambodia,Asia,South-Eastern Asia,2023,8.5,7
+Cambodia,Asia,South-Eastern Asia,2025,8.5,7
+Cameroon,Africa,Central Africa,2021,6.5,5.5
+Cameroon,Africa,Central Africa,2023,6.5,5.5
+Cameroon,Africa,Central Africa,2025,6.5,5.5
+Canada,Americas,North America,2021,3.5,4
+Canada,Americas,North America,2023,4,4
+Canada,Americas,North America,2025,4,5
+Central African Republic,Africa,Central Africa,2021,7.5,4.5
+Central African Republic,Africa,Central Africa,2023,7.5,5.5
+Central African Republic,Africa,Central Africa,2025,8,5.5
+Chad,Africa,Central Africa,2021,7,7
+Chad,Africa,Central Africa,2023,7,7.5
+Chad,Africa,Central Africa,2025,7.5,8
+Chile,Americas,South America,2021,4,4.5
+Chile,Americas,South America,2023,6,5
+Chile,Americas,South America,2025,6.5,5.5
+China,Asia,Eastern Asia,2021,6.5,6
+China,Asia,Eastern Asia,2023,7,6.5
+China,Asia,Eastern Asia,2025,7.5,6.5
+Colombia,Americas,South America,2021,7.5,7
+Colombia,Americas,South America,2023,8,7.5
+Colombia,Americas,South America,2025,8,8
+Comoros,Africa,Southern Africa,2021,5,5.5
+Comoros,Africa,Southern Africa,2023,5,6.5
+Comoros,Africa,Southern Africa,2025,4.5,6
+"Congo, Dem, Rep,",Africa,Central Africa,2023,7.5,5.5
+"Congo, Dem. Rep.",Africa,Central Africa,2021,7,5.5
+"Congo, Dem. Rep.",Africa,Central Africa,2025,7.5,6
+"Congo, Rep,",Africa,Central Africa,2023,6.5,4.5
+"Congo, Rep.",Africa,Central Africa,2021,6.5,4.5
+"Congo, Rep.",Africa,Central Africa,2025,7,4
+Costa Rica,Americas,Central America,2021,5,5
+Costa Rica,Americas,Caribbean & Central,2023,5,6
+Costa Rica,Americas,Central America,2025,5.5,6.5
+Croatia,Europe,Central & Eastern Europe,2021,4.5,6
+Croatia,Europe,Central & Eastern Europe,2023,5,6.5
+Croatia,Europe,Central & Eastern Europe,2025,5,6
+Cuba,Americas,Caribbean ,2021,6,6
+Cuba,Americas,Caribbean & Central,2023,5.5,5.5
+Cuba,Americas,Caribbean,2025,6,5.5
+Cyprus,Europe,Southern Europe,2021,5.5,6
+Cyprus,Europe,Southern Europe,2023,5.5,6.5
+Cyprus,Europe,Southern Europe,2025,5.5,7
+Czech Republic,Europe,Central & Eastern Europe,2021,5,5
+Czech Republic,Europe,Central & Eastern Europe,2023,5.5,5.5
+Czech Republic,Europe,Central & Eastern Europe,2025,5.5,5.5
+Côte d'Ivoire,Africa,West Africa,2021,6.5,6.5
+Côte d'Ivoire,Africa,West Africa,2023,7,6.5
+Côte d'Ivoire,Africa,West Africa,2025,6.5,5.5
+Denmark,Europe,Northern Europe,2021,4,4.5
+Denmark,Europe,Northern Europe,2023,4,5
+Denmark,Europe,Northern Europe,2025,4,5
+Djibouti,Africa,East Africa,2021,6,7
+Djibouti,Africa,East Africa,2023,6.5,7.5
+Djibouti,Africa,East Africa,2025,7,8
+Dominica,Americas,Caribbean ,2021,2.5,2.5
+Dominica,Americas,Caribbean & Central,2023,3,2.5
+Dominica,Americas,Caribbean,2025,2,2.5
+Dominican Republic,Americas,Caribbean ,2021,6,6
+Dominican Republic,Americas,Caribbean & Central,2023,6.5,6
+Dominican Republic,Americas,Caribbean,2025,6.5,6.5
+Ecuador,Americas,South America,2021,6,5.5
+Ecuador,Americas,South America,2023,6.5,6
+Ecuador,Americas,South America,2025,6.5,6.5
+Egypt,Africa,North Africa,2021,5.5,5.5
+Egypt,Africa,North Africa,2023,6,6
+Egypt,Africa,North Africa,2025,6,7
+El Salvador,Americas,Central America,2021,7,6.5
+El Salvador,Americas,Caribbean & Central,2023,7,7
+El Salvador,Americas,Central America,2025,7.5,7
+Equatorial Guinea,Africa,Central Africa,2021,4.5,2
+Equatorial Guinea,Africa,Central Africa,2023,4.5,2
+Equatorial Guinea,Africa,Central Africa,2025,5,2
+Eritrea,Africa,East Africa,2021,9,9.5
+Eritrea,Africa,East Africa,2023,9,9.5
+Eritrea,Africa,East Africa,2025,9,8.5
+Estonia,Europe,Northern Europe,2021,4.5,3
+Estonia,Europe,Northern Europe,2023,4.5,3.5
+Estonia,Europe,Northern Europe,2025,4,3.5
+Eswatini,Africa,Southern Africa,2021,4,3
+Ethiopia,Africa,East Africa,2021,6,6.5
+Ethiopia,Africa,East Africa,2023,8,7.5
+Ethiopia,Africa,East Africa,2025,8,7.5
+Fiji,Oceania,Melanesia,2021,5,3.5
+Fiji,Oceania,Melanesia,2023,5,4
+Fiji,Oceania,Melanesia,2025,5.5,3.5
+Finland,Europe,Northern Europe,2021,3,2.5
+Finland,Europe,Northern Europe,2023,3.5,3
+Finland,Europe,Northern Europe,2025,3.5,3
+France,Europe,Western Europe,2021,6,6.5
+France,Europe,Western Europe,2023,6,6.5
+France,Europe,Western Europe,2025,6.5,7.5
+Gabon,Africa,Central Africa,2021,5.5,5.5
+Gabon,Africa,Central Africa,2023,5.5,5.5
+Gabon,Africa,Central Africa,2025,5.5,5.5
+Gambia,Africa,West Africa,2021,7,5
+Gambia,Africa,West Africa,2023,6,5
+Gambia,Africa,West Africa,2025,6,5
+Georgia,Asia,Central Asia and the Caucasus,2021,3.5,2
+Georgia,Asia,Central Asia and the Caucasus,2023,3.5,2
+Georgia,Asia,Central Asia and the Caucasus,2025,4,2
+Germany,Europe,Western Europe,2021,5.5,7
+Germany,Europe,Western Europe,2023,6,7
+Germany,Europe,Western Europe,2025,6,7
+Ghana,Africa,West Africa,2021,6.5,5
+Ghana,Africa,West Africa,2023,7,5.5
+Ghana,Africa,West Africa,2025,6.5,5.5
+Greece,Europe,Southern Europe,2021,5.5,7.5
+Greece,Europe,Southern Europe,2023,5.5,8
+Greece,Europe,Southern Europe,2025,5.5,8
+Grenada,Americas,Caribbean ,2021,2,1
+Grenada,Americas,Caribbean & Central,2023,2,2.5
+Grenada,Americas,Caribbean,2025,2,2.5
+Guatemala,Americas,Central America,2021,6.5,7
+Guatemala,Americas,Caribbean & Central,2023,7,7.5
+Guatemala,Americas,Central America,2025,7.5,7.5
+Guinea,Africa,West Africa,2021,7,3
+Guinea,Africa,West Africa,2023,7,4
+Guinea,Africa,West Africa,2025,6.5,4.5
+Guinea-Bissau,Africa,West Africa,2021,5.5,2.5
+Guinea-Bissau,Africa,West Africa,2023,5.5,2.5
+Guinea-Bissau,Africa,West Africa,2025,5.5,2.5
+Guyana,Americas,South America,2021,5.5,4
+Guyana,Americas,South America,2023,5.5,4.5
+Guyana,Americas,South America,2025,5.5,4.5
+Haiti,Americas,Caribbean,2021,6.5,6.5
+Haiti,Americas,Caribbean & Central,2023,7.5,7
+Haiti,Americas,Caribbean,2025,8,7.5
+Honduras,Americas,Central America,2021,6.5,6.5
+Honduras,Americas,Caribbean & Central,2023,7,6.5
+Honduras,Americas,Central America,2025,7.5,7
+Hungary,Europe,Central & Eastern Europe,2021,6,6
+Hungary,Europe,Central & Eastern Europe,2023,6.5,6.5
+Hungary,Europe,Central & Eastern Europe,2025,6,6.5
+Iceland,Europe,Northern Europe,2021,4,3
+Iceland,Europe,Northern Europe,2023,4.5,3.5
+Iceland,Europe,Northern Europe,2025,5,3.5
+India,Asia,Southern Asia,2021,7,6
+India,Asia,Southern Asia,2023,8,6.5
+India,Asia,Southern Asia,2025,8.5,6.5
+Indonesia,Asia,South-Eastern Asia,2021,6.5,6
+Indonesia,Asia,South-Eastern Asia,2023,7.5,6.5
+Indonesia,Asia,South-Eastern Asia,2025,7.5,6.5
+Iran,Asia,Western Asia,2021,7.5,8
+Iran,Asia,Western Asia,2023,8,8.5
+Iran,Asia,Western Asia,2025,8,8.5
+Iraq,Asia,Western Asia,2021,8,8.5
+Iraq,Asia,Western Asia,2023,7.5,8.5
+Iraq,Asia,Western Asia,2025,7.5,8.5
+Ireland,Europe,Western Europe,2021,4.5,4
+Ireland,Europe,Western Europe,2023,5,4.5
+Ireland,Europe,Western Europe,2025,5,4.5
+Israel,Asia,Western Asia,2021,5.5,2.5
+Israel,Asia,Western Asia,2023,6,2.5
+Israel,Asia,Western Asia,2025,6.5,2
+Italy,Europe,Southern Europe,2021,7,6.5
+Italy,Europe,Southern Europe,2023,7,7.5
+Italy,Europe,Southern Europe,2025,7,7.5
+Jamaica,Americas,Caribbean ,2021,5,3
+Jamaica,Americas,Caribbean & Central,2023,5,3
+Jamaica,Americas,Caribbean,2025,5,3.5
+Japan,Asia,Eastern Asia,2021,5,4.5
+Japan,Asia,Eastern Asia,2023,5,5
+Japan,Asia,Eastern Asia,2025,5,4
+Jordan,Asia,Western Asia,2021,6.5,5.5
+Jordan,Asia,Western Asia,2023,6,5.5
+Jordan,Asia,Western Asia,2025,6,5.5
+Kazakhstan,Asia,Central Asia and the Caucasus,2021,5.5,4
+Kazakhstan,Asia,Central Asia and the Caucasus,2023,6,4.5
+Kazakhstan,Asia,Central Asia and the Caucasus,2025,6,4.5
+Kenya,Africa,East Africa,2021,7.5,7
+Kenya,Africa,East Africa,2023,8,7.5
+Kenya,Africa,East Africa,2025,8,8
+Kiribati,Oceania,Melanesia,2021,4.5,1.5
+Kiribati,Oceania,Melanesia,2023,5,1.5
+Kiribati,Oceania,Micronesia,2025,5,1
+"Korea, DPR",Asia,Eastern Asia,2021,8,6.5
+"Korea, DPR",Asia,Eastern Asia,2023,8.5,6.5
+"Korea, DPR",Asia,Eastern Asia,2025,9,6
+"Korea, Rep,",Asia,Eastern Asia,2023,5.5,4
+"Korea, Rep.",Asia,Eastern Asia,2021,6,4.5
+"Korea, Rep.",Asia,Eastern Asia,2025,5.5,3.5
+Kuwait,Asia,Western Asia,2021,8,6.5
+Kuwait,Asia,Western Asia,2023,8,6.5
+Kuwait,Asia,Western Asia,2025,8,6.5
+Kyrgyzstan,Asia,Central Asia and the Caucasus,2021,6.5,4.5
+Kyrgyzstan,Asia,Central Asia and the Caucasus,2023,7,5.5
+Kyrgyzstan,Asia,Central Asia and the Caucasus,2025,7,5.5
+Laos,Asia,South-Eastern Asia,2021,6.5,6.5
+Laos,Asia,South-Eastern Asia,2023,7,6.5
+Laos,Asia,South-Eastern Asia,2025,8,6.5
+Latvia,Europe,Northern Europe,2021,4.5,3.5
+Latvia,Europe,Northern Europe,2023,5,4.5
+Latvia,Europe,Northern Europe,2025,5,4.5
+Lebanon,Asia,Western Asia,2021,8.5,6.5
+Lebanon,Asia,Western Asia,2023,7.5,8
+Lebanon,Asia,Western Asia,2025,8,8.5
+Lesotho,Africa,Southern Africa,2021,4,3
+Lesotho,Africa,Southern Africa,2023,4,3.5
+Lesotho,Africa,Southern Africa,2025,4,3.5
+Liberia,Africa,West Africa,2021,6,3
+Liberia,Africa,West Africa,2023,6,3
+Liberia,Africa,West Africa,2025,6,3
+Libya,Africa,North Africa,2021,9.5,8
+Libya,Africa,North Africa,2023,8.5,9.5
+Libya,Africa,North Africa,2025,8.5,9.5
+Liechtenstein,Europe,Western Europe,2021,2,1.5
+Liechtenstein,Europe,Western Europe,2023,2,1.5
+Liechtenstein,Europe,Western Europe,2025,2,1.5
+Lithuania,Europe,Northern Europe,2021,3.5,2.5
+Lithuania,Europe,Northern Europe,2023,4,3
+Lithuania,Europe,Northern Europe,2025,4.5,3.5
+Luxembourg,Europe,Western Europe,2021,3.5,2
+Luxembourg,Europe,Western Europe,2023,3.5,2
+Luxembourg,Europe,Western Europe,2025,4,2
+Madagascar,Africa,Southern Africa,2021,6,3
+Madagascar,Africa,Southern Africa,2023,6,3
+Madagascar,Africa,Southern Africa,2025,5.5,4
+Malawi,Africa,Southern Africa,2021,4.5,3.5
+Malawi,Africa,Southern Africa,2023,5,4.5
+Malawi,Africa,Southern Africa,2025,5,4.5
+Malaysia,Asia,South-Eastern Asia,2021,6.5,7
+Malaysia,Asia,South-Eastern Asia,2023,7.5,7.5
+Malaysia,Asia,South-Eastern Asia,2025,7.5,7.5
+Maldives,Asia,Southern Asia,2021,6,5.5
+Maldives,Asia,Southern Asia,2023,7,6.5
+Maldives,Asia,Southern Asia,2025,6.5,6
+Mali,Africa,West Africa,2021,7,6
+Mali,Africa,West Africa,2023,7.5,7
+Mali,Africa,West Africa,2025,7.5,7
+Malta,Europe,Southern Europe,2021,5,4
+Malta,Europe,Southern Europe,2023,5,3.5
+Malta,Europe,Southern Europe,2025,5,3.5
+Marshall Islands,Oceania,Micronesia,2021,4.5,2
+Marshall Islands,Oceania,Micronesia,2023,5,2
+Marshall Islands,Oceania,Micronesia,2025,5,1.5
+Mauritania,Africa,North Africa,2021,7.5,6
+Mauritania,Africa,North Africa,2023,7.5,6.5
+Mauritania,Africa,North Africa,2025,7.5,7
+Mauritius,Africa,Southern Africa,2021,4.5,3.5
+Mauritius,Africa,Southern Africa,2023,4.5,3.5
+Mauritius,Africa,Southern Africa,2025,4.5,3.5
+Mexico,Americas,Central America,2021,7.5,8.5
+Mexico,Americas,Caribbean & Central,2023,8,9
+Mexico,Americas,Central America,2025,8,9
+Micronesia (Federated States of),Oceania,Micronesia,2021,5,3
+Micronesia (Federated States of),Oceania,Micronesia,2023,5,3
+Micronesia (Federated States of),Oceania,Micronesia,2025,5,1.5
+Moldova,Europe,Central & Eastern Europe,2021,7.5,4
+Moldova,Europe,Central & Eastern Europe,2023,7.5,4.5
+Moldova,Europe,Central & Eastern Europe,2025,7.5,4.5
+Monaco,Europe,Southern Europe,2021,1.5,1
+Monaco,Europe,Southern Europe,2023,2,1
+Monaco,Europe,Southern Europe,2025,1.5,1
+Mongolia,Asia,Eastern Asia,2021,4.5,3
+Mongolia,Asia,Eastern Asia,2023,5,3
+Mongolia,Asia,Eastern Asia,2025,5,3
+Montenegro,Europe,Central & Eastern Europe,2021,4.5,5.5
+Montenegro,Europe,Central & Eastern Europe,2023,5,5.5
+Montenegro,Europe,Central & Eastern Europe,2025,5,5.5
+Morocco,Africa,North Africa,2021,5.5,6.5
+Morocco,Africa,North Africa,2023,5.5,7
+Morocco,Africa,North Africa,2025,5.5,7.5
+Mozambique,Africa,Southern Africa,2021,4,5
+Mozambique,Africa,Southern Africa,2023,4.5,5.5
+Mozambique,Africa,Southern Africa,2025,5,6
+Myanmar,Asia,South-Eastern Asia,2021,6.5,7.5
+Myanmar,Asia,South-Eastern Asia,2023,8.5,8
+Myanmar,Asia,South-Eastern Asia,2025,9,8
+Namibia,Africa,Southern Africa,2021,3.5,2.5
+Namibia,Africa,Southern Africa,2023,3.5,2.5
+Namibia,Africa,Southern Africa,2025,3.5,2.5
+Nauru,Oceania,Micronesia,2021,1.5,2.5
+Nauru,Oceania,Micronesia,2023,1.5,1.5
+Nauru,Oceania,Micronesia,2025,1,1.5
+Nepal,Asia,Southern Asia,2021,7,6.5
+Nepal,Asia,Southern Asia,2023,8,7.5
+Nepal,Asia,Southern Asia,2025,8,7.5
+Netherlands,Europe,Western Europe,2021,5.5,4.5
+Netherlands,Europe,Western Europe,2023,5.5,5
+Netherlands,Europe,Western Europe,2025,5.5,5.5
+New Zealand,Oceania,Australia and New Zealand,2021,3.5,3.5
+New Zealand,Oceania,Australia and New Zealand,2023,3.5,3.5
+New Zealand,Oceania,Australia and New Zealand,2025,3.5,2.5
+Nicaragua,Americas,Central America,2021,6,5.5
+Nicaragua,Americas,Caribbean & Central,2023,7,6
+Nicaragua,Americas,Central America,2025,7.5,7
+Niger,Africa,West Africa,2021,7,7
+Niger,Africa,West Africa,2023,7.5,8
+Niger,Africa,West Africa,2025,8,8
+Nigeria,Africa,West Africa,2021,7.5,6
+Nigeria,Africa,West Africa,2023,7.5,6
+Nigeria,Africa,West Africa,2025,8,6.5
+North Macedonia,Europe,Central & Eastern Europe,2021,5.5,6.5
+North Macedonia,Europe,Central & Eastern Europe,2023,5,6.5
+North Macedonia,Europe,Central & Eastern Europe,2025,5.5,6
+Norway,Europe,Northern Europe,2021,5,3.5
+Norway,Europe,Northern Europe,2023,5,3.5
+Norway,Europe,Northern Europe,2025,5,3.5
+Oman,Asia,Western Asia,2021,6,4
+Oman,Asia,Western Asia,2023,7,5
+Oman,Asia,Western Asia,2025,7,5
+Pakistan,Asia,Southern Asia,2021,8,7
+Pakistan,Asia,Southern Asia,2023,8,7.5
+Pakistan,Asia,Southern Asia,2025,8.5,8
+Palau,Oceania,Micronesia,2021,4,3
+Palau,Oceania,Micronesia,2023,3.5,2.5
+Palau,Oceania,Micronesia,2025,4,2
+Panama,Americas,Central America,2021,8,5.5
+Panama,Americas,Caribbean & Central,2023,7.5,6.5
+Panama,Americas,Central America,2025,7,7.5
+Papua New Guinea,Oceania,Melanesia,2021,7,4
+Papua New Guinea,Oceania,Melanesia,2023,7,4
+Papua New Guinea,Oceania,Melanesia,2025,7,3.5
+Paraguay,Americas,South America,2021,7,6
+Paraguay,Americas,South America,2023,7.5,6
+Paraguay,Americas,South America,2025,7.5,5.5
+Peru,Americas,South America,2021,7,6
+Peru,Americas,South America,2023,7,6.5
+Peru,Americas,South America,2025,7,6.5
+Philippines,Asia,South-Eastern Asia,2021,7,5
+Philippines,Asia,South-Eastern Asia,2023,7.5,5.5
+Philippines,Asia,South-Eastern Asia,2025,7.5,5.5
+Poland,Europe,Central & Eastern Europe,2021,5.5,4.5
+Poland,Europe,Central & Eastern Europe,2023,5.5,6
+Poland,Europe,Central & Eastern Europe,2025,5.5,6
+Portugal,Europe,Southern Europe,2021,4.5,4
+Portugal,Europe,Southern Europe,2023,5.5,5
+Portugal,Europe,Southern Europe,2025,6,5.5
+Qatar,Asia,Western Asia,2021,8,6
+Qatar,Asia,Western Asia,2023,8,6.5
+Qatar,Asia,Western Asia,2025,8,6
+Romania,Europe,Central & Eastern Europe,2021,6.5,5.5
+Romania,Europe,Central & Eastern Europe,2023,6,5.5
+Romania,Europe,Central & Eastern Europe,2025,6,5.5
+Russia,Europe,Central & Eastern Europe,2021,6.5,6
+Russia,Europe,Central & Eastern Europe,2023,7.5,6.5
+Russia,Europe,Central & Eastern Europe,2025,8,6.5
+Rwanda,Africa,Central Africa,2021,5,2.5
+Rwanda,Africa,Central Africa,2023,5,2.5
+Rwanda,Africa,Central Africa,2025,5.5,2.5
+Samoa,Oceania,Polynesia,2021,3.5,2
+Samoa,Oceania,Polynesia,2023,3.5,2
+Samoa,Oceania,Polynesia,2025,3,2
+San Marino,Europe,Southern Europe,2021,2,1.5
+San Marino,Europe,Southern Europe,2023,2,1.5
+San Marino,Europe,Southern Europe,2025,2,1
+Sao Tome and Principe,Africa,Central Africa,2021,1.5,1.5
+Sao Tome and Principe,Africa,Central Africa,2023,1.5,1
+Sao Tome and Principe,Africa,Central Africa,2025,1.5,1
+Saudi Arabia,Asia,Western Asia,2021,8.5,7.5
+Saudi Arabia,Asia,Western Asia,2023,8,7.5
+Saudi Arabia,Asia,Western Asia,2025,8.5,8
+Senegal,Africa,West Africa,2021,5,5
+Senegal,Africa,West Africa,2023,5.5,5
+Senegal,Africa,West Africa,2025,6,6
+Serbia,Europe,Central & Eastern Europe,2021,5,6.5
+Serbia,Europe,Central & Eastern Europe,2023,6,6.5
+Serbia,Europe,Central & Eastern Europe,2025,6,6
+Seychelles,Africa,Southern Africa,2021,4,3.5
+Seychelles,Africa,Southern Africa,2023,4,3.5
+Seychelles,Africa,Southern Africa,2025,4,3.5
+Sierra Leone,Africa,West Africa,2021,5,4
+Sierra Leone,Africa,West Africa,2023,5,4
+Sierra Leone,Africa,West Africa,2025,5.5,4
+Singapore,Asia,South-Eastern Asia,2021,5.5,2.5
+Singapore,Asia,South-Eastern Asia,2023,5.5,2.5
+Singapore,Asia,South-Eastern Asia,2025,5.5,3.5
+Slovakia,Europe,Central & Eastern Europe,2021,5.5,3.5
+Slovakia,Europe,Central & Eastern Europe,2023,5,4.5
+Slovakia,Europe,Central & Eastern Europe,2025,5.5,5
+Slovenia,Europe,Central & Eastern Europe,2021,4,5.5
+Slovenia,Europe,Central & Eastern Europe,2023,4,5.5
+Slovenia,Europe,Central & Eastern Europe,2025,4.5,5.5
+Solomon Islands,Oceania,Melanesia,2021,4,2
+Solomon Islands,Oceania,Melanesia,2023,4.5,2
+Solomon Islands,Oceania,Melanesia,2025,5,2.5
+Somalia,Africa,East Africa,2021,8,7.5
+Somalia,Africa,East Africa,2023,8,7.5
+Somalia,Africa,East Africa,2025,8.5,8
+South Africa,Africa,Southern Africa,2021,4.5,4
+South Africa,Africa,Southern Africa,2023,4.5,5
+South Africa,Africa,Southern Africa,2025,4.5,5.5
+South Sudan,Africa,East Africa,2021,8.5,5.5
+South Sudan,Africa,East Africa,2023,8.5,5.5
+South Sudan,Africa,East Africa,2025,8.5,7
+Spain,Europe,Southern Europe,2021,7,7
+Spain,Europe,Southern Europe,2023,7,7
+Spain,Europe,Southern Europe,2025,7,7.5
+Sri Lanka,Asia,Southern Asia,2021,5.5,6
+Sri Lanka,Asia,Southern Asia,2023,6.5,6.5
+Sri Lanka,Asia,Southern Asia,2025,7,6.5
+"St, Kitts and Nevis",Americas,Caribbean & Central,2023,3,2.5
+"St, Lucia",Americas,Caribbean & Central,2023,4,1.5
+"St, Vincent and the Grenadines",Americas,Caribbean & Central,2023,2.5,1
+St. Kitts and Nevis,Americas,Caribbean ,2021,3,2.5
+St. Kitts and Nevis,Americas,Caribbean,2025,2,3
+St. Lucia,Americas,Caribbean ,2021,4,1.5
+St. Lucia,Americas,Caribbean,2025,4,1.5
+St. Vincent and the Grenadines,Americas,Caribbean ,2021,2.5,1
+St. Vincent and the Grenadines,Americas,Caribbean,2025,2.5,1
+Sudan,Africa,East Africa,2021,8,7.5
+Sudan,Africa,East Africa,2023,8,8
+Sudan,Africa,East Africa,2025,8.5,9
+Suriname,Americas,South America,2021,4,4
+Suriname,Americas,South America,2023,4,5
+Suriname,Americas,South America,2025,4.5,5
+Sweden,Europe,Northern Europe,2021,4.5,5.5
+Sweden,Europe,Northern Europe,2023,5,6
+Sweden,Europe,Northern Europe,2025,5,6
+Switzerland,Europe,Western Europe,2021,5,3
+Switzerland,Europe,Western Europe,2023,5,3.5
+Switzerland,Europe,Western Europe,2025,5,4.5
+Syria,Asia,Western Asia,2021,8.5,8.5
+Syria,Asia,Western Asia,2023,8.5,9
+Syria,Asia,Western Asia,2025,8.5,9
+Tajikistan,Asia,Central Asia and the Caucasus,2021,6.5,6
+Tajikistan,Asia,Central Asia and the Caucasus,2023,7,6.5
+Tajikistan,Asia,Central Asia and the Caucasus,2025,7,6.5
+Tanzania,Africa,East Africa,2021,6.5,6.5
+Tanzania,Africa,East Africa,2023,6.5,7
+Tanzania,Africa,East Africa,2025,6.5,6
+Thailand,Asia,South-Eastern Asia,2021,6.5,7
+Thailand,Asia,South-Eastern Asia,2023,7,7
+Thailand,Asia,South-Eastern Asia,2025,7.5,7.5
+Timor-Leste,Asia,South-Eastern Asia,2021,4,5
+Timor-Leste,Asia,South-Eastern Asia,2023,4.5,5
+Timor-Leste,Asia,South-Eastern Asia,2025,5,5.5
+Togo,Africa,West Africa,2021,6,3.5
+Togo,Africa,West Africa,2023,5.5,3.5
+Togo,Africa,West Africa,2025,5.5,4
+Tonga,Oceania,Polynesia,2021,3.5,1
+Tonga,Oceania,Polynesia,2023,3.5,1
+Tonga,Oceania,Polynesia,2025,3.5,1
+Trinidad and Tobago,Americas,Caribbean ,2021,6,4
+Trinidad and Tobago,Americas,Caribbean & Central,2023,6.5,4.5
+Trinidad and Tobago,Americas,Caribbean,2025,6.5,4.5
+Tunisia,Africa,North Africa,2021,4,7
+Tunisia,Africa,North Africa,2023,4,8
+Tunisia,Africa,North Africa,2025,4.5,8
+Turkey,Asia,Western Asia,2021,7,9
+Turkey,Asia,Western Asia,2023,8,9
+Turkey,Asia,Western Asia,2025,8,8.5
+Turkmenistan,Asia,Central Asia and the Caucasus,2021,8.5,5
+Turkmenistan,Asia,Central Asia and the Caucasus,2023,8.5,5.5
+Turkmenistan,Asia,Central Asia and the Caucasus,2025,8,5.5
+Tuvalu,Oceania,Polynesia,2021,1.5,1
+Tuvalu,Oceania,Polynesia,2023,1.5,1
+Tuvalu,Oceania,Polynesia,2025,1.5,1
+Uganda,Africa,East Africa,2021,7,5
+Uganda,Africa,East Africa,2023,7.5,6.5
+Uganda,Africa,East Africa,2025,7.5,7
+Ukraine,Europe,Central & Eastern Europe,2021,7,6.5
+Ukraine,Europe,Central & Eastern Europe,2023,7.5,8
+Ukraine,Europe,Central & Eastern Europe,2025,7.5,8
+United Arab Emirates,Asia,Western Asia,2021,8.5,6.5
+United Arab Emirates,Asia,Western Asia,2023,8.5,6.5
+United Arab Emirates,Asia,Western Asia,2025,8.5,6.5
+United Kingdom,Europe,Western Europe,2021,6,5
+United Kingdom,Europe,Western Europe,2023,7,6
+United Kingdom,Europe,Western Europe,2025,7,7
+United States,Americas,North America,2021,5.5,4.5
+United States,Americas,North America,2023,6,5.5
+United States,Americas,North America,2025,6.5,6.5
+Uruguay,Americas,South America,2021,3,2
+Uruguay,Americas,South America,2023,3,4
+Uruguay,Americas,South America,2025,3.5,3
+Uzbekistan,Asia,Central Asia and the Caucasus,2021,7.5,6
+Uzbekistan,Asia,Central Asia and the Caucasus,2023,7.5,6
+Uzbekistan,Asia,Central Asia and the Caucasus,2025,8,6
+Vanuatu,Oceania,Melanesia,2021,2.5,1.5
+Vanuatu,Oceania,Melanesia,2023,3.5,1.5
+Vanuatu,Oceania,Melanesia,2025,4.5,1.5
+Venezuela,Americas,South America,2021,7.5,7.5
+Venezuela,Americas,South America,2023,7.5,7.5
+Venezuela,Americas,South America,2025,8,7.5
+Vietnam,Asia,South-Eastern Asia,2021,6.5,7
+Vietnam,Asia,South-Eastern Asia,2023,7,7
+Vietnam,Asia,South-Eastern Asia,2025,7,7
+Yemen,Asia,Western Asia,2021,8.5,7.5
+Yemen,Asia,Western Asia,2023,9,9
+Yemen,Asia,Western Asia,2025,9,9
+Zambia,Africa,Southern Africa,2021,5,3
+Zambia,Africa,Southern Africa,2023,5,3
+Zambia,Africa,Southern Africa,2025,5,4
+Zimbabwe,Africa,Southern Africa,2021,5.5,3.5
+Zimbabwe,Africa,Southern Africa,2023,5.5,3.5
+Zimbabwe,Africa,Southern Africa,2025,5.5,5
+eSwatini,Africa,Southern Africa,2023,4,4.5
+eSwatini,Africa,Southern Africa,2025,4,4.5

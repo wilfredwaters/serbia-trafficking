@@ -1,0 +1,206 @@
+en,sr,how
+Afghanistan,Avganistan,cldr:AF
+Africa,Afrika,manual
+Albania,Albanija,cldr:AL
+Algeria,Alžir,cldr:DZ
+Andorra,Andora,cldr:AD
+Angola,Angola,cldr:AO
+Antigua and Barbuda,Antigva i Barbuda,cldr:AG
+Argentina,Argentina,cldr:AR
+Armenia,Jermenija,cldr:AM
+Asia,Azija,manual
+Australia,Australija,cldr:AU
+Austria,Austrija,cldr:AT
+Azerbaijan,Azerbejdžan,cldr:AZ
+Bahamas,Bahami,cldr:BS
+Bahrain,Bahrein,cldr:BH
+Bangladesh,Bangladeš,cldr:BD
+Barbados,Barbados,cldr:BB
+Belarus,Belorusija,cldr:BY
+Belgium,Belgija,cldr:BE
+Belize,Belize,cldr:BZ
+Benin,Benin,cldr:DY
+Bhutan,Butan,cldr:BT
+Bolivia,Bolivija,cldr:BO
+Bosnia and Herzegovina,Bosna i Hercegovina,cldr:BA
+Botswana,Bocvana,cldr:BW
+Brazil,Brazil,cldr:BR
+Brunei,Brunej,cldr:BN
+Bulgaria,Bugarska,cldr:BG
+Burkina Faso,Burkina Faso,cldr:HV
+Burundi,Burundi,cldr:BI
+Cabo Verde,Zelenortska Ostrva,cldr:CV
+Cambodia,Kambodža,cldr:KH
+Cameroon,Kamerun,cldr:CM
+Canada,Kanada,cldr:CA
+Central African Republic,Centralnoafrička Republika,cldr:CF
+Central Asia,Centralna Azija,manual
+Chad,Čad,cldr:TD
+Chile,Čile,cldr:CL
+China,Kina,cldr:CN
+Colombia,Kolumbija,cldr:CO
+Comoros,Komorska Ostrva,cldr:KM
+Congo (Brazzaville),Republika Kongo,manual
+"Congo, Dem. Rep.",DR Kongo,manual
+"Congo, Rep.",Republika Kongo,manual
+Costa Rica,Kostarika,cldr:CR
+Croatia,Hrvatska,cldr:HR
+Cuba,Kuba,cldr:CU
+Cyprus,Kipar,cldr:CY
+Czech Republic,Češka,cldr:CZ
+Côte d'Ivoire,Obala Slonovače,manual
+DR Congo,DR Kongo,manual
+Denmark,Danska,cldr:DK
+Djibouti,Džibuti,cldr:DJ
+Dominica,Dominika,cldr:DM
+Dominican Republic,Dominikanska Republika,cldr:DO
+Eastern Europe,Istočna Evropa,manual
+Ecuador,Ekvador,cldr:EC
+Egypt,Egipat,cldr:EG
+El Salvador,Salvador,cldr:SV
+Equatorial Guinea,Ekvatorijalna Gvineja,cldr:GQ
+Eritrea,Eritreja,cldr:ER
+Estonia,Estonija,cldr:EE
+Eswatini,Svazilend,cldr:SZ
+Ethiopia,Etiopija,cldr:ET
+Europe,Evropa,manual
+Fiji,Fidži,cldr:FJ
+Finland,Finska,cldr:FI
+France,Francuska,cldr:FX
+Gabon,Gabon,cldr:GA
+Gambia,Gambija,cldr:GM
+Georgia,Gruzija,cldr:GE
+Germany,Nemačka,cldr:DE
+Ghana,Gana,cldr:GH
+Greece,Grčka,cldr:GR
+Grenada,Grenada,cldr:GD
+Guatemala,Gvatemala,cldr:GT
+Guinea,Gvineja,cldr:GN
+Guinea-Bissau,Gvineja-Bisao,cldr:GW
+Guyana,Gvajana,cldr:GY
+Haiti,Haiti,cldr:HT
+Honduras,Honduras,cldr:HN
+Hungary,Mađarska,cldr:HU
+Iceland,Island,cldr:IS
+India,Indija,cldr:IN
+Indonesia,Indonezija,cldr:ID
+Iran,Iran,cldr:IR
+Iraq,Irak,cldr:IQ
+Ireland,Irska,cldr:IE
+Israel,Izrael,cldr:IL
+Italy,Italija,cldr:IT
+Jamaica,Jamajka,cldr:JM
+Japan,Japan,cldr:JP
+Jordan,Jordan,cldr:JO
+Kazakhstan,Kazahstan,cldr:KZ
+Kenya,Kenija,cldr:KE
+Kiribati,Kiribati,cldr:KI
+"Korea, DPR",Severna Koreja,cldr:KP
+"Korea, Rep.",Južna Koreja,cldr:KR
+Kosovo,Kosovo,cldr:XK
+Kuwait,Kuvajt,cldr:KW
+Kyrgyzstan,Kirgistan,cldr:KG
+Laos,Laos,cldr:LA
+Latvia,Letonija,cldr:LV
+Lebanon,Liban,cldr:LB
+Lesotho,Lesoto,cldr:LS
+Liberia,Liberija,cldr:LR
+Libya,Libija,cldr:LY
+Liechtenstein,Lihtenštajn,cldr:LI
+Lithuania,Litvanija,cldr:LT
+Luxembourg,Luksemburg,cldr:LU
+Madagascar,Madagaskar,cldr:MG
+Malawi,Malavi,cldr:MW
+Malaysia,Malezija,cldr:MY
+Maldives,Maldivi,cldr:MV
+Mali,Mali,cldr:ML
+Malta,Malta,cldr:MT
+Marshall Islands,Maršalska Ostrva,cldr:MH
+Mauritania,Mauritanija,cldr:MR
+Mauritius,Mauricijus,cldr:MU
+Mexico,Meksiko,cldr:MX
+Micronesia (Federated States of),Mikronezija,cldr:FM
+Middle East,Bliski istok,manual
+Moldova,Moldavija,cldr:MD
+Monaco,Monako,cldr:MC
+Mongolia,Mongolija,cldr:MN
+Montenegro,Crna Gora,cldr:ME
+Morocco,Maroko,cldr:MA
+Mozambique,Mozambik,cldr:MZ
+Myanmar,Mjanmar,manual
+Namibia,Namibija,cldr:NA
+Nauru,Nauru,cldr:NR
+Neighboring countries,Susedne zemlje,manual
+Nepal,Nepal,cldr:NP
+Netherlands,Holandija,cldr:NL
+New Zealand,Novi Zeland,cldr:NZ
+Nicaragua,Nikaragva,cldr:NI
+Niger,Niger,cldr:NE
+Nigeria,Nigerija,cldr:NG
+North Macedonia,Severna Makedonija,cldr:MK
+Norway,Norveška,cldr:NO
+Oman,Oman,cldr:OM
+Pakistan,Pakistan,cldr:PK
+Palau,Palau,cldr:PW
+Palestine,Palestina,manual
+Panama,Panama,cldr:PA
+Papua New Guinea,Papua Nova Gvineja,cldr:PG
+Paraguay,Paragvaj,cldr:PY
+Peru,Peru,cldr:PE
+Philippines,Filipini,cldr:PH
+Poland,Poljska,cldr:PL
+Portugal,Portugalija,cldr:PT
+Qatar,Katar,cldr:QA
+Romania,Rumunija,cldr:RO
+Russia,Rusija,cldr:RU
+Rwanda,Ruanda,cldr:RW
+Samoa,Samoa,cldr:WS
+San Marino,San Marino,cldr:SM
+Sao Tome and Principe,Sao Tome i Principe,cldr:ST
+Saudi Arabia,Saudijska Arabija,cldr:SA
+Senegal,Senegal,cldr:SN
+Serbia,Srbija,cldr:YU
+Seychelles,Sejšeli,cldr:SC
+Sierra Leone,Sijera Leone,cldr:SL
+Singapore,Singapur,cldr:SG
+Slovakia,Slovačka,cldr:SK
+Slovenia,Slovenija,cldr:SI
+Solomon Islands,Solomonska Ostrva,cldr:SB
+Somalia,Somalija,cldr:SO
+South Africa,Južnoafrička Republika,cldr:ZA
+South Sudan,Južni Sudan,cldr:SS
+Spain,Španija,cldr:ES
+Sri Lanka,Šri Lanka,cldr:LK
+St. Kitts and Nevis,Sent Kits i Nevis,cldr:KN
+St. Lucia,Sveta Lucija,cldr:LC
+St. Vincent and the Grenadines,Sent Vinsent i Grenadini,cldr:VC
+Sudan,Sudan,cldr:SD
+Suriname,Surinam,cldr:SR
+Sweden,Švedska,cldr:SE
+Switzerland,Švajcarska,cldr:CH
+Syria,Sirija,cldr:SY
+Tajikistan,Tadžikistan,cldr:TJ
+Tanzania,Tanzanija,cldr:TZ
+Thailand,Tajland,cldr:TH
+Timor-Leste,Istočni Timor,manual
+Togo,Togo,cldr:TG
+Tonga,Tonga,cldr:TO
+Trinidad and Tobago,Trinidad i Tobago,cldr:TT
+Tunisia,Tunis,cldr:TN
+Turkey,Turska,cldr:TR
+Turkmenistan,Turkmenistan,cldr:TM
+Tuvalu,Tuvalu,cldr:TV
+Uganda,Uganda,cldr:UG
+Ukraine,Ukrajina,cldr:UA
+United Arab Emirates,Ujedinjeni Arapski Emirati,cldr:AE
+United Kingdom,Ujedinjeno Kraljevstvo,cldr:UK
+United States,Sjedinjene Države,cldr:US
+Uruguay,Urugvaj,cldr:UY
+Uzbekistan,Uzbekistan,cldr:UZ
+Vanuatu,Vanuatu,cldr:VU
+Venezuela,Venecuela,cldr:VE
+Vietnam,Vijetnam,cldr:VN
+Western Europe,Zapadna Evropa,manual
+Yemen,Jemen,cldr:YE
+Zambia,Zambija,cldr:ZM
+Zimbabwe,Zimbabve,cldr:ZW

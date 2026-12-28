@@ -1,0 +1,12 @@
+name,lat,lon,kind,note
+Neighboring countries,44.0,20.9,ring,"The reports say only ""neighboring countries"": drawn as a ring round Serbia, not a place"
+Europe,49.5,12.0,region,"The reports say ""throughout Europe"" or ""European countries"": placed by hand in central Europe"
+Western Europe,48.5,4.5,region,Placed by hand
+Eastern Europe,50.0,30.0,region,Placed by hand
+Central Asia,43.0,65.0,region,Placed by hand
+Middle East,31.0,42.0,region,"The reports say ""the Middle East"": placed by hand"
+Africa,7.0,20.0,region,Placed by hand
+Asia,30.0,82.0,region,Placed by hand
+Russia,55.75,37.6,point,Placed at Moscow; the reports name only the country (and Sochi in 2014)
+France,46.6,2.4,point,Mainland France
+Serbia,44.02,20.91,point,Serbia's center (Kragujevac area); the reports do not name towns
