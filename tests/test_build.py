@@ -30,7 +30,7 @@ def add_line(name, line):
 
 ok = run(lambda d: None)
 assert ok.returncode == 0, ok.stderr
-assert '21 narrated lines' in ok.stdout, ok.stdout
+assert '24 narrated lines' in ok.stdout, ok.stdout
 
 nolink = run(add_line('events.csv', 'zz,2026-01-01,,2026,context,Region,both,T,Short.,Text.,a source without a link,search'))
 assert nolink.returncode != 0 and 'without a link' in nolink.stderr, nolink.stderr
@@ -40,5 +40,11 @@ assert nosr.returncode != 0 and 'no Serbian for event zz' in nosr.stderr, nosr.s
 
 novoice = run(add_line('narration.csv', 'zz,2026,"A line.","Red."'))
 assert novoice.returncode != 0 and 'not voiced' in novoice.stderr, novoice.stderr
+
+noarrow = run(add_line('flows.csv', '2010,through,sex,Romania,named,'))
+assert noarrow.returncode != 0 and 'origins>onward' in noarrow.stderr, noarrow.stderr
+
+nosrc = run(add_line('flows.csv', '2000,through,sex,Romania>Italy,study,'))
+assert nosrc.returncode != 0 and 'needs a source' in nosrc.stderr, nosrc.stderr
 
 print('build tests pass')

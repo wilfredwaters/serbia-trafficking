@@ -5,7 +5,9 @@
     data/tip.csv          US State Department trafficking report: Serbia's tier per report year
     data/victims.csv      victims the Serbian authorities identified, per year, as the US reports give them
     data/flows.csv        places each US report names: where Serbian victims are exploited, where foreign victims
-                          in Serbia come from, exploitation within Serbia, migrants at risk
+                          in Serbia come from, exploitation within Serbia, migrants at risk, and routes through
+                          Serbia ("origins>onward destinations"). basis "study" rows come from a study, cited in
+                          the source column ("label|url"), not from a US report
     data/tip_profiles.csv each US report's trafficking profile, word for word (US government work, public domain)
     data/events.csv       context, interventions and reports shown on the chart
     data/places.csv       hand-placed regions and point overrides for the map
@@ -29,9 +31,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 
 TIERS = {'1': 1, '2': 2, '2WL': 2.5, '3': 3}
-BASES = ('read', 'snippet', 'search', 'named', 'alleged')
-DIRS = ('out', 'in', 'within', 'migrants')
-FORMS = ('sex', 'labor', 'children', 'any')
+BASES = ('read', 'snippet', 'search', 'named', 'alleged', 'study')
+DIRS = ('out', 'in', 'within', 'migrants', 'through')
+FORMS = ('sex', 'labor', 'children', 'any', 'smuggling')
 KINDS = ('context', 'intervention', 'report')
 AIMS = ('smuggling', 'trafficking', 'both')
 FX_TOP = 12                       # nationalities drawn per year on the map; the rest are summed as "other"
@@ -134,13 +136,26 @@ def flows(known, places):
     out = []
     for n, r in enumerate(rows('flows.csv'), 2):
         where = f'flows.csv line {n}'
-        if int(r['report']) not in known:
+        study = r['basis'] == 'study'
+        if study != bool(r['source']):
+            fail(f'{where}: a study row needs a source, and only a study row has one')
+        if not study and int(r['report']) not in known:
             fail(f'{where}: no profile for report {r["report"]}')
         if r['dir'] not in DIRS or r['form'] not in FORMS or r['basis'] not in BASES:
             fail(f'{where}: bad dir, form or basis')
-        for p in r['places'].split(';'):
-            out.append({'report': int(r['report']), 'dir': r['dir'], 'form': r['form'], 'place': p,
-                        'topo': TOPO.get(p, p), 'basis': r['basis'], 'region': p in places and places[p]['kind'] != 'point'})
+        src = sources(r['source'], where)[0] if study else None
+        frm, _, onward = r['places'].partition('>')
+        if (r['dir'] == 'through') != ('>' in r['places']):
+            fail(f'{where}: a route through Serbia is written "origins>onward", and only such a route')
+        to = [{'place': q, 'topo': TOPO.get(q, q), 'region': q in places and places[q]['kind'] != 'point'} for q in onward.split(';') if q]
+        for p in frm.split(';'):
+            f = {'report': int(r['report']), 'dir': r['dir'], 'form': r['form'], 'place': p,
+                 'topo': TOPO.get(p, p), 'basis': r['basis'], 'region': p in places and places[p]['kind'] != 'point'}
+            if r['dir'] == 'through':
+                f['to'] = to
+            if src:
+                f['source'] = src
+            out.append(f)
     return out
 
 
@@ -175,7 +190,7 @@ def serbian(body):
     if set(prof) != set(body['profiles']):
         fail(f"tip_profiles_sr.csv: reports differ from tip_profiles.csv: {sorted(set(prof) ^ set(body['profiles']))}")
     names = {r['en']: r['sr'] for r in rows('names_sr.csv')}
-    used = set(body['oc']) | {f['place'] for f in body['flows']} | {n[0] for y in body['frontex'].values() for n in y['top']}
+    used = set(body['oc']) | {f['place'] for f in body['flows']} | {t['place'] for f in body['flows'] for t in f.get('to', [])} | {n[0] for y in body['frontex'].values() for n in y['top']}
     missing = sorted(used - set(names))
     if missing:
         fail(f'names_sr.csv: no Serbian for {missing}')

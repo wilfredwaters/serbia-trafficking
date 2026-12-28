@@ -1,67 +1,115 @@
-report,dir,form,places,basis
-2010,in,any,Eastern Europe;Central Asia;Dominican Republic,named
-2010,within,children,Serbia,named
-2011,in,any,Neighboring countries;Eastern Europe,named
-2011,within,children,Serbia,named
-2013,out,sex,Italy;Germany;Montenegro;Bosnia and Herzegovina;Austria;Sweden,named
-2013,out,labor,Azerbaijan;United Arab Emirates;Russia;Europe,named
-2013,in,any,Montenegro;Bosnia and Herzegovina;Bulgaria;Romania;Moldova,named
-2013,within,children,Serbia,named
-2014,out,sex,Italy;Germany;Montenegro;Bosnia and Herzegovina;Croatia;Austria;Sweden,named
-2014,out,labor,Azerbaijan;Slovenia;Russia;United Arab Emirates,named
-2014,in,any,Montenegro;Bosnia and Herzegovina;Bulgaria;Romania;Moldova,named
-2014,within,children,Serbia,named
-2016,out,sex,Austria;Germany;Neighboring countries;Europe,named
-2016,out,labor,Azerbaijan;Slovenia;Russia;United Arab Emirates,named
-2016,within,children,Serbia,named
-2016,migrants,any,Afghanistan;Iraq;Syria;Neighboring countries,named
-2018,out,sex,Austria;Germany;Turkey;Italy;Neighboring countries,named
-2018,out,labor,Azerbaijan;Slovenia;Russia;United Arab Emirates;Slovakia,named
-2018,within,sex,Serbia,named
-2018,within,children,Serbia,named
-2018,migrants,any,Afghanistan;Iraq;Syria;Neighboring countries,named
-2019,out,sex,Austria;Germany;Italy;Turkey;Neighboring countries,named
-2019,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Montenegro;Russia;United Arab Emirates,named
-2019,in,any,Albania;Cameroon;Denmark;Nigeria;Pakistan,named
-2019,within,sex,Serbia,named
-2019,within,children,Serbia,named
-2019,migrants,any,Afghanistan;Iraq;Syria;Neighboring countries,named
-2020,out,sex,Austria;Germany;Italy;Turkey;Neighboring countries,named
-2020,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Luxembourg;Montenegro;Russia;Switzerland;United Arab Emirates,named
-2020,in,any,Albania;Cameroon;Denmark;Mali;Nigeria;Pakistan,named
-2020,within,sex,Serbia,named
-2020,within,children,Serbia,named
-2020,migrants,any,Middle East;Africa;Asia,named
-2021,out,sex,Austria;Germany;Italy;Turkey;Neighboring countries,named
-2021,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Luxembourg;Montenegro;Russia;Switzerland;United Arab Emirates,named
-2021,in,any,Albania;Cameroon;Croatia;Denmark;Germany;Mali;Nigeria;North Macedonia;Pakistan,named
-2021,within,sex,Serbia,named
-2021,within,children,Serbia,named
-2021,migrants,any,Middle East;Africa;Asia,named
-2022,out,sex,Austria;Germany;Italy;Turkey;Neighboring countries,named
-2022,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Luxembourg;Montenegro;Russia;Switzerland;United Arab Emirates,named
-2022,in,any,Albania;Cameroon;Croatia;Denmark;Germany;Mali;Nigeria;North Macedonia;Pakistan,named
-2022,in,labor,Vietnam,alleged
-2022,within,sex,Serbia,named
-2022,within,children,Serbia,named
-2022,migrants,any,Middle East;Africa;Asia,named
-2023,out,sex,Neighboring countries;Europe,named
-2023,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Luxembourg;Montenegro;Russia;Switzerland;United Arab Emirates,named
-2023,in,any,Afghanistan;Albania;Bosnia and Herzegovina;Croatia;Cameroon;DR Congo;Iran;Pakistan;Philippines;Tunisia;Turkey;Uganda;Vietnam,named
-2023,in,labor,Vietnam,alleged
-2023,within,sex,Serbia,named
-2023,within,children,Serbia,named
-2023,migrants,any,Middle East;Africa;Asia,named
-2024,out,sex,Neighboring countries;Europe,named
-2024,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Luxembourg;Montenegro;Russia;Switzerland;United Arab Emirates,named
-2024,in,any,Burundi;India;Iran;Montenegro;Pakistan;Ukraine;Uzbekistan,named
-2024,in,sex,China,named
-2024,in,labor,Vietnam,alleged
-2024,within,sex,Serbia,named
-2024,within,children,Serbia,named
-2024,migrants,any,Middle East;Africa;Asia,named
-2025,out,labor,Neighboring countries;Western Europe;United Arab Emirates,named
-2025,in,any,Brazil;Colombia;China;Nigeria,named
-2025,in,labor,Vietnam,alleged
-2025,within,sex,Serbia,named
-2025,within,children,Serbia,named
+report,dir,form,places,basis,source
+2000,through,sex,Romania>Bosnia and Herzegovina;Kosovo,study,IOM: Victims of Trafficking in the Balkans (2001)|https://web.archive.org/web/2002id_/http://www.iom.int/documents/publication/en/balkan_trafficking.pdf
+2000,through,sex,Ukraine>Bosnia and Herzegovina;Kosovo,study,IOM: Victims of Trafficking in the Balkans (2001)|https://web.archive.org/web/2002id_/http://www.iom.int/documents/publication/en/balkan_trafficking.pdf
+2000,through,sex,Moldova>Albania,study,IOM: Victims of Trafficking in the Balkans (2001)|https://web.archive.org/web/2002id_/http://www.iom.int/documents/publication/en/balkan_trafficking.pdf
+2000,out,sex,Austria;Bulgaria;Germany;Netherlands;Spain,study,IOM: Victims of Trafficking in the Balkans (2001)|https://web.archive.org/web/2002id_/http://www.iom.int/documents/publication/en/balkan_trafficking.pdf
+2000,through,smuggling,China>Austria;Italy,study,"Mavris: Human smugglers and social networks (UNHCR, 2002)|https://web.archive.org/web/2010id_/http://www.unhcr.org/3e19aa494.pdf"
+2000,through,smuggling,Iraq>Western Europe,study,"Mavris: Human smugglers and social networks (UNHCR, 2002)|https://web.archive.org/web/2010id_/http://www.unhcr.org/3e19aa494.pdf"
+2001,in,sex,Romania;Moldova;Ukraine;Russia,named,
+2001,through,sex,Romania;Moldova;Ukraine;Russia>Kosovo;Montenegro;Bosnia and Herzegovina;Italy;Greece;Germany;Netherlands,named,
+2001,out,sex,Italy;Greece;Cyprus;Germany;Netherlands,named,
+2001,through,smuggling,China>Austria;Italy,study,"Mavris: Human smugglers and social networks (UNHCR, 2002)|https://web.archive.org/web/2010id_/http://www.unhcr.org/3e19aa494.pdf"
+2002,through,sex,Moldova;Romania;Ukraine;Bulgaria>Kosovo;Bosnia and Herzegovina;Albania;Western Europe,named,
+2002,through,any,China>Western Europe,named,
+2002,through,smuggling,Turkey>Germany,study,"Mavris: Human smugglers and social networks (UNHCR, 2002)|https://web.archive.org/web/2010id_/http://www.unhcr.org/3e19aa494.pdf"
+2003,through,sex,Moldova;Romania;Ukraine;Bulgaria>Kosovo;Bosnia and Herzegovina;Albania;Western Europe,named,
+2004,in,sex,Moldova;Ukraine;Russia;Romania;Bulgaria,named,
+2004,through,sex,Moldova;Ukraine;Russia;Romania;Bulgaria>Kosovo;Bosnia and Herzegovina;Croatia;Albania;Italy;Germany,named,
+2004,within,sex,Serbia,named,
+2004,within,children,Serbia,named,
+2005,in,sex,Ukraine;Russia;Romania;Bulgaria;Lithuania;Moldova;Georgia,named,
+2005,out,sex,Albania;Bosnia and Herzegovina;Croatia;Italy;Western Europe;Kosovo,named,
+2005,within,sex,Serbia,named,
+2005,within,children,Serbia,named,
+2006,in,sex,Moldova;Ukraine;Russia;Romania;Bulgaria;Croatia,named,
+2006,out,sex,Western Europe,named,
+2006,within,sex,Serbia,named,
+2006,within,children,Serbia,named,
+2007,in,sex,North Macedonia;Ukraine;Moldova;Bosnia and Herzegovina;Bulgaria;Albania,named,
+2007,through,sex,North Macedonia;Ukraine;Moldova;Bosnia and Herzegovina;Bulgaria;Albania>Western Europe,named,
+2007,within,sex,Serbia,named,
+2007,within,children,Serbia,named,
+2008,in,sex,North Macedonia;Ukraine;Moldova;Bosnia and Herzegovina;Bulgaria;Romania;Croatia;Albania;China,named,
+2008,through,any,Bosnia and Herzegovina;Croatia;Slovenia>Italy;Western Europe,named,
+2008,within,sex,Serbia,named,
+2008,within,children,Serbia,named,
+2009,in,any,Eastern Europe;Central Asia,named,
+2009,through,any,Bosnia and Herzegovina;Croatia;Slovenia>Italy;Western Europe,named,
+2009,within,sex,Serbia,named,
+2009,within,children,Serbia,named,
+2010,in,any,Eastern Europe;Central Asia;Dominican Republic,named,
+2010,within,children,Serbia,named,
+2011,in,any,Neighboring countries;Eastern Europe,named,
+2011,within,children,Serbia,named,
+2012,in,any,Montenegro;Bosnia and Herzegovina;Ukraine;Moldova;Albania;Turkey;Slovenia;Russia;Austria,named,
+2012,within,children,Serbia,named,
+2013,out,sex,Italy;Germany;Montenegro;Bosnia and Herzegovina;Austria;Sweden,named,
+2013,out,labor,Azerbaijan;United Arab Emirates;Russia;Europe,named,
+2013,in,any,Montenegro;Bosnia and Herzegovina;Bulgaria;Romania;Moldova,named,
+2013,within,children,Serbia,named,
+2014,out,sex,Italy;Germany;Montenegro;Bosnia and Herzegovina;Croatia;Austria;Sweden,named,
+2014,out,labor,Azerbaijan;Slovenia;Russia;United Arab Emirates,named,
+2014,in,any,Montenegro;Bosnia and Herzegovina;Bulgaria;Romania;Moldova,named,
+2014,within,children,Serbia,named,
+2015,out,sex,Russia;Neighboring countries;Europe;Italy;Germany;Switzerland,named,
+2015,out,labor,Azerbaijan;Slovenia;Russia;United Arab Emirates,named,
+2015,in,any,Montenegro;Bosnia and Herzegovina;Bulgaria;Romania;Moldova,named,
+2015,within,children,Serbia,named,
+2016,out,sex,Austria;Germany;Neighboring countries;Europe,named,
+2016,out,labor,Azerbaijan;Slovenia;Russia;United Arab Emirates,named,
+2016,within,children,Serbia,named,
+2016,migrants,any,Afghanistan;Iraq;Syria;Neighboring countries,named,
+2017,out,sex,Neighboring countries;Europe;Austria;Germany,named,
+2017,out,labor,Azerbaijan;Slovenia;Russia;United Arab Emirates,named,
+2017,within,children,Serbia,named,
+2017,migrants,any,Afghanistan;Iraq;Syria;Neighboring countries,named,
+2018,out,sex,Austria;Germany;Turkey;Italy;Neighboring countries,named,
+2018,out,labor,Azerbaijan;Slovenia;Russia;United Arab Emirates;Slovakia,named,
+2018,within,sex,Serbia,named,
+2018,within,children,Serbia,named,
+2018,migrants,any,Afghanistan;Iraq;Syria;Neighboring countries,named,
+2019,out,sex,Austria;Germany;Italy;Turkey;Neighboring countries,named,
+2019,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Montenegro;Russia;United Arab Emirates,named,
+2019,in,any,Albania;Cameroon;Denmark;Nigeria;Pakistan,named,
+2019,within,sex,Serbia,named,
+2019,within,children,Serbia,named,
+2019,migrants,any,Afghanistan;Iraq;Syria;Neighboring countries,named,
+2020,out,sex,Austria;Germany;Italy;Turkey;Neighboring countries,named,
+2020,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Luxembourg;Montenegro;Russia;Switzerland;United Arab Emirates,named,
+2020,in,any,Albania;Cameroon;Denmark;Mali;Nigeria;Pakistan,named,
+2020,within,sex,Serbia,named,
+2020,within,children,Serbia,named,
+2020,migrants,any,Middle East;Africa;Asia,named,
+2021,out,sex,Austria;Germany;Italy;Turkey;Neighboring countries,named,
+2021,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Luxembourg;Montenegro;Russia;Switzerland;United Arab Emirates,named,
+2021,in,any,Albania;Cameroon;Croatia;Denmark;Germany;Mali;Nigeria;North Macedonia;Pakistan,named,
+2021,within,sex,Serbia,named,
+2021,within,children,Serbia,named,
+2021,migrants,any,Middle East;Africa;Asia,named,
+2022,out,sex,Austria;Germany;Italy;Turkey;Neighboring countries,named,
+2022,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Luxembourg;Montenegro;Russia;Switzerland;United Arab Emirates,named,
+2022,in,any,Albania;Cameroon;Croatia;Denmark;Germany;Mali;Nigeria;North Macedonia;Pakistan,named,
+2022,in,labor,Vietnam,alleged,
+2022,within,sex,Serbia,named,
+2022,within,children,Serbia,named,
+2022,migrants,any,Middle East;Africa;Asia,named,
+2023,out,sex,Neighboring countries;Europe,named,
+2023,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Luxembourg;Montenegro;Russia;Switzerland;United Arab Emirates,named,
+2023,in,any,Afghanistan;Albania;Bosnia and Herzegovina;Croatia;Cameroon;DR Congo;Iran;Pakistan;Philippines;Tunisia;Turkey;Uganda;Vietnam,named,
+2023,in,labor,Vietnam,alleged,
+2023,within,sex,Serbia,named,
+2023,within,children,Serbia,named,
+2023,migrants,any,Middle East;Africa;Asia,named,
+2024,out,sex,Neighboring countries;Europe,named,
+2024,out,labor,Austria;Belgium;Croatia;France;Germany;Italy;Luxembourg;Montenegro;Russia;Switzerland;United Arab Emirates,named,
+2024,in,any,Burundi;India;Iran;Montenegro;Pakistan;Ukraine;Uzbekistan,named,
+2024,in,sex,China,named,
+2024,in,labor,Vietnam,alleged,
+2024,within,sex,Serbia,named,
+2024,within,children,Serbia,named,
+2024,migrants,any,Middle East;Africa;Asia,named,
+2025,out,labor,Neighboring countries;Western Europe;United Arab Emirates,named,
+2025,in,any,Brazil;Colombia;China;Nigeria,named,
+2025,in,labor,Vietnam,alleged,
+2025,within,sex,Serbia,named,
+2025,within,children,Serbia,named,

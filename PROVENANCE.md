@@ -15,10 +15,28 @@ All files were downloaded on 28 December 2026.
 
 - **`data/tip.csv`, `data/tip_profiles.csv`, `data/flows.csv`, `data/victims.csv`** come from
   the US State Department *Trafficking in Persons* reports on Serbia.
-  - Thirteen reports were read in full, through ecoi.net: 2010, 2011, 2013, 2014, 2016, and 2018–2025.
-  - The trafficking profiles are quoted verbatim. They are US government work, in the public domain.
-  - The tiers for 2004–2007 and 2017 come from search extracts. They are marked `snippet`
-    and drawn hollow on the chart.
+  - All 25 reports, 2001–2025, were read in full. Thirteen came through ecoi.net (2010, 2011, 2013,
+    2014, 2016, 2018–2025). state.gov refuses scripts, so the other twelve (2001–2009, 2012, 2015,
+    2017) were read from Wayback Machine copies of the State Department pages. The Serbia sections
+    are kept in `raw/tip_sections/`.
+  - Until 2002 the reports cover the Federal Republic of Yugoslavia; 2003–2006, Serbia and
+    Montenegro (2004 includes Kosovo). Their lines are drawn from Serbia.
+  - The trafficking profiles are quoted verbatim: the opening paragraph of each report. They are
+    US government work, in the public domain.
+  - Reading the reports corrected two tiers that had come from search extracts: 2001 is Tier 3
+    (none was shown), 2006 is Tier 2 (not Watch List).
+  - Routes through Serbia are written `origins>onward destinations` in `data/flows.csv` and drawn
+    origin → Serbia → onward (dashed). Where no onward destination is named, the line ends in a
+    short arrow "towards the EU".
+- **Studies** (`basis` = `study` in `data/flows.csv`, and events of kind `report` by "Study"):
+  - IOM, *Victims of Trafficking in the Balkans* (2001), read in full: routes through Serbia
+    about 2000, and Yugoslav citizens (many from Kosovo) recognized as victims abroad in 1999–2000.
+  - Mavris, *Human smugglers and social networks* (UNHCR working paper 72, 2002), read in full:
+    smuggling of Chinese and Iraqi nationals through Belgrade (2000–2001) and of Turkish Kurds via
+    Romania and Yugoslavia (2002); Kosovo refugees smuggled to Italy (1999, an event, not a line).
+  - Victimology Society of Serbia and OSCE, *Trafficking in People in Serbia* (2004), read in part:
+    the 1990s account (including Nikolić-Ristanović's 1999 study) and case totals that have no
+    years, shown as events, never as a series.
 - **`data/events.csv`** has one row for each intervention or piece of context, each with its sources.
   Dates are given only as precisely as the source gives them.
 - **`data/places.csv`** gives a map position to regions the reports name only as regions.
@@ -39,16 +57,19 @@ All files were downloaded on 28 December 2026.
 - **Organized Crime Index:** three editions only, 2021, 2023 and 2025. There are no scores
   before 2021. The chart draws straight lines between editions and labels them as such.
 - **US reports:**
-  - None exist on Serbia before 2001.
-  - The 2001–2009, 2012, 2015 and 2017 reports were blocked to automated fetching.
-    The map draws no trafficking flows for those years.
+  - None exist on Serbia before 2001. Before 2001 the map shows only the study routes of 2000.
+  - Some reports name no places for a direction (2002–2003 name no destinations for Serbian
+    victims; 2012 none abroad). The map draws only what each report names.
   - The 2026 report is not out yet.
+- **The 1990s:** no yearly data on trafficking or smuggling exists. Serbia had no trafficking law
+  until 2003 and no counter-trafficking programs until 2000–2002; IOM found victim data for Serbia
+  "almost non-existent" in 2001. Press estimates (CBS News on Kosovo in 1999, the BBC on Chinese
+  migrants in Belgrade in 2001) are quoted as estimates, never charted.
 - **Frontex:** data start in 2009, and 2026 runs only to October. In 2015, 73% of detections
   have no nationality recorded.
 - **Victims identified:** figures come from the US reports. UNODC's own figures could not be
   downloaded.
 - **Flows:** a line means a report names the place. It does not show how many people went there.
-- **Middle East:** the reports read name Turkey as a destination for Serbian women in sex
+- **Middle East:** the reports name Turkey as a destination for Serbian women in sex
   trafficking (2018–2022), and the UAE for forced labor of Serbian men (2013–2025). None of
-  them names a Gulf state for sexual exploitation. The 1990s and 2000s are not covered by any
-  report read.
+  them names a Gulf state for sexual exploitation. No report before 2001 exists.

@@ -14,8 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE = {'en': 'Ava (Premium)', 'sr': 'Lana'}
 RATE = {'en': 175, 'sr': 170}   # words a minute: a little slower than the voices' default, for a map to be watched
 SAY_FIX = {
-    'en': [('Milošević', 'Miloshevich'), ('Zrenjanin', 'Zrenyanin'), ('Frontex', 'Fronteks'), ('Tier 2', 'Tier two')],
-    'sr': [('Frontexu', 'Fronteksu'), ('Frontex', 'Fronteks'), ('NATO', 'Nato'), ('Nivo 2', 'Nivo dva')],
+    'en': [('Milošević', 'Miloshevich'), ('Zrenjanin', 'Zrenyanin'), ('Frontex', 'Fronteks'), ('Tier 2', 'Tier two'), ('Tier 3', 'Tier three')],
+    'sr': [('Frontexu', 'Fronteksu'), ('Frontex', 'Fronteks'), ('NATO', 'Nato'), ('Nivo 2', 'Nivo dva'), ('Nivo 3', 'Nivo tri')],
 }
 
 

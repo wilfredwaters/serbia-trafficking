@@ -7,18 +7,18 @@
 <meta name="description" content="Human smuggling and human trafficking in Serbia: the Organized Crime Index scores, US trafficking reports, Frontex crossings, the interventions that tried to change them, and an animated map of where people were taken.">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
-<script src="i18n-sr.js?v=9f67c68c"></script>
+<script src="i18n-sr.js?v=01086cd9"></script>
 <script src="i18n.js?v=0cb1c06b"></script>
 <script src="dock.js?v=e878be13"></script>
 <script src="search.js?v=5c9fb724"></script>
 <script src="tour.js?v=0920c887"></script>
-<script src="data.js?v=7c8b9e6b"></script>
+<script src="data.js?v=9a8957da"></script>
 <style>
 :root{
   --bg:#fff; --fg:#1d1d1f; --muted:#5f6368; --line:#d6d6d6; --soft:#f4f5f7;
   --ht:#c2185b;     /* trafficking: one color per meaning, everywhere */
   --hs:#1f6fd1;     /* smuggling */
-  --sex:#c2185b; --labor:#e8770e; --kids:#f2b705; --inbound:#0f9d8a; --migr:#8a8f98; --alleged:#6fc9bd;
+  --sex:#c2185b; --labor:#e8770e; --kids:#f2b705; --inbound:#0f9d8a; --migr:#8a8f98; --alleged:#6fc9bd; --thru:#7b3fb5;
   --world:#444; --band:#e9ebef; --gold:#ffc800;
   --stripH:92px; --chartH:60%;
 }
@@ -102,7 +102,7 @@ h3{font-size:13px;margin:10px 0 4px}
 #mbtns{position:absolute;right:8px;top:40px;display:grid;grid-template-columns:repeat(3,34px);gap:3px;z-index:5}
 #mbtns button{padding:0;height:32px;font:700 15px/1 sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
 #mbtns .wide{grid-column:span 3;font-size:12px}
-#mapNote{position:absolute;left:8px;bottom:8px;right:262px;z-index:5;font-size:12px;background:rgba(255,255,255,.92);padding:5px 8px;border-radius:6px;pointer-events:none}
+#mapNote{position:absolute;left:8px;bottom:8px;right:300px;z-index:5;font-size:12px;background:rgba(255,255,255,.92);padding:5px 8px;border-radius:6px;pointer-events:none}
 #cross{position:absolute;z-index:6;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;display:none}
 #cross.on{display:block;animation:pulse .7s ease-in-out 5}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.55}}
@@ -312,7 +312,7 @@ body.fs #fsBtn{background:#1d1d1f;color:#fff}
   <div id="mapBox">
     <svg id="world" role="img" aria-label="Map of trafficking and smuggling flows"></svg>
     <div id="mapTitle"></div>
-    <span id="dirs" class="seg" role="group" aria-label="Which flows to show"><button type="button" data-dir="all" aria-pressed="true">All flows</button><button type="button" data-dir="in" aria-pressed="false">Into Serbia</button><button type="button" data-dir="out" aria-pressed="false">Out of Serbia</button></span>
+    <span id="dirs" class="seg" role="group" aria-label="Which flows to show"><button type="button" data-dir="all" aria-pressed="true">All flows</button><button type="button" data-dir="srb" aria-pressed="false" title="Serbian victims, abroad and within Serbia">Serbians</button><button type="button" data-dir="in" aria-pressed="false" title="Foreign victims exploited in Serbia">Into Serbia</button><button type="button" data-dir="thru" aria-pressed="false" title="People taken or smuggled through Serbia, and migrants at risk">Through Serbia</button></span>
     <button type="button" id="fsBtn" aria-pressed="false" title="Full screen: chart and map only" aria-label="Full screen">⛶</button>
     <button type="button" id="mtog" aria-expanded="false" aria-controls="mbtns" title="Show the map controls">✥ Map controls</button>
     <div id="mbtns" hidden>
@@ -371,7 +371,7 @@ body.fs #fsBtn{background:#1d1d1f;color:#fff}
 <div class="tip" id="tip"></div>
 <div id="pop" role="dialog" aria-label="Event"></div>
 
-<script src="tour-steps.js?v=863b1982"></script>
+<script src="tour-steps.js?v=5b9364b8"></script>
 <script>
 'use strict';
 var D = window.DATA;
@@ -405,18 +405,18 @@ var OC_YEARS = [2021, 2023, 2025];
 var HOME = 'Serbia';
 var PLAY_MS = 820;                // per year: 36 years in about 30 s
 var EDITION_SNAP = 0.35;          // within this many years of an edition, the tooltip shows the measured score
-var ACTOR = {Serbia:'#0c4a9e', EU:'#003399', UN:'#3a8fd6', CoE:'#7b3fa0', US:'#b22234', Region:'#6b6b6b', Hungary:'#43784a', 'GI-TOC':'#111'};
+var ACTOR = {Study:'#8a5a00', Serbia:'#0c4a9e', EU:'#003399', UN:'#3a8fd6', CoE:'#7b3fa0', US:'#b22234', Region:'#6b6b6b', Hungary:'#43784a', 'GI-TOC':'#111'};
 var TIER_NAME = {'1':L('Tier 1'), '2':L('Tier 2'), '2WL':L('Tier 2 Watch List'), '3':L('Tier 3')};
-var DIR_NAME = {out:L('Serbian victims exploited abroad'), 'in':L('Foreign victims found in Serbia'), within:L('Exploited within Serbia'), migrants:L('Migrants at risk of trafficking in Serbia')};
-var FORM_NAME = {sex:L('sexual exploitation'), labor:L('forced labor'), children:L('children (mostly Roma): sex, labor, begging, petty crime'), any:L('any form')};
+var DIR_NAME = {out:L('Serbian victims exploited abroad'), 'in':L('Foreign victims found in Serbia'), within:L('Exploited within Serbia'), migrants:L('Migrants at risk of trafficking in Serbia'), through:L('Taken through Serbia')};
+var FORM_NAME = {sex:L('sexual exploitation'), labor:L('forced labor'), children:L('children (mostly Roma): sex, labor, begging, petty crime'), any:L('any form'), smuggling:L('smuggling')};
 var NEIGHBORS = ['Croatia', 'Hungary', 'Bosnia and Herzegovina', 'Montenegro', 'North Macedonia', 'Bulgaria', 'Romania', 'Albania', 'Kosovo'];
 
 // ---- State -----------------------------------------------------------------------------------------------------
 var S = {
   year: 2025, mode: 'score', range: 'all', dir: 'all', cmp: 'World average', playing: false, timer: null,
   lanes: {ht:true, hs:true, cmp:true, spread:true, tier:true, pl:true, vic:true, fx:true},
-  map: {fx:true, out:true, 'in':true, within:true, migrants:true, choro:false},
-  cats: {sex:true, labor:true, children:true, wsex:true, alleged:true, any:true, choroHT:true},
+  map: {fx:true, out:true, 'in':true, within:true, migrants:true, through:true, choro:false},
+  cats: {sex:true, labor:true, children:true, wsex:true, alleged:true, any:true, thru:true, choroHT:true},
   pinned: null
 };
 
@@ -502,6 +502,7 @@ function layers(){
     layerHtml('out', S.map.out, 'Trafficking: Serbian victims taken abroad', [['sex', sw('--sex'), 'sexual exploitation'], ['labor', sw('--labor'), 'forced labor']]),
     layerHtml('in', S.map['in'], sw('--inbound') + ' Trafficking: foreign victims found in Serbia', [['any', sw('--inbound'), 'identified victims'], ['alleged', sw('--alleged'), 'credible allegations (thin)']]),
     layerHtml('within', S.map.within, dot('--sex') + ' Within Serbia', [['wsex', dot('--sex'), 'sexual exploitation'], ['children', dot('--kids'), 'children, mostly Roma']]),
+    layerHtml('through', S.map.through, sw('--thru') + ' Trafficking through Serbia: origin, Serbia, onward (dashed)'),
     layerHtml('migrants', S.map.migrants, sw('--migr') + ' Migrants at risk of trafficking in Serbia'),
     layerHtml('choro', S.map.choro, 'Index change 2021–2025, all countries', [['choroHT', '', 'trafficking (off: smuggling)']])
   ].map(function(h){ return '<div>' + h + '</div>'; }).join('');
@@ -522,7 +523,9 @@ document.addEventListener('click', function(e){
   drawFlows(false);
 });
 // Into Serbia: people smuggled through it, foreign victims found there, migrants at risk. Out: Serbian victims abroad.
-function dirShown(d){ return S.dir === 'all' || (S.dir === 'in' ? d === 'in' || d === 'migrants' || d === 'fx' : d === 'out'); }
+// Whose movement it is: Serbians (abroad or within Serbia), foreigners exploited in Serbia, or people passing through.
+function dirGroup(d){ return d === 'out' || d === 'within' ? 'srb' : d === 'in' ? 'in' : 'thru'; }
+function dirShown(d){ return S.dir === 'all' || dirGroup(d) === S.dir; }
 document.querySelectorAll('[data-dir]').forEach(function(b){
   b.onclick = function(){
     S.dir = b.getAttribute('data-dir');
@@ -609,7 +612,7 @@ function showYear(y, hl){
     var mark = function(x){ var b = esc(x); return hl ? b.replace(new RegExp('(' + esc(hl).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>') : b; };
     h += '<h3>' + (SRL ? L('The US report of {y}{c}, translated', {y:y, c:t && t.covers ? ' (' + esc(covers(t.covers)) + ')' : ''}) : 'The US report of ' + y + (t && t.covers ? ' (covers ' + esc(t.covers) + ')' : '') + ', in its own words') + '</h3><div class="prof">' + mark(p) + '</div>'
       + (SRL ? '<details><summary class="sub">' + L('The original, in English') + '</summary><div class="prof" lang="en">' + esc(D.profiles[y]) + '</div></details>' : '')
-      + srcList([[L('US State Department, {y} Trafficking in Persons Report: Serbia (ecoi.net)', {y:y}), t.url]]);
+      + srcList([[L('US State Department, {y} Trafficking in Persons Report: Serbia', {y:y}) + ' (' + (/web\.archive\.org/.test(t.url) ? L('Wayback Machine copy') : t.url.split('/')[2].replace(/^www\./, '')) + ')', t.url]]);
   }else if(y > LAST_REPORT){
     h += '<p class="sub">' + L('The US report for {y} is not out yet.', {y:y}) + '</p>';
   }else if(y >= 2001){
@@ -814,7 +817,7 @@ function laneTier(g, l){
 // Per report read: how many distinct places it names for each direction.
 function placeCounts(){
   return Object.keys(D.profiles).map(Number).sort(d3.ascending).map(function(r){
-    var fl = flowsFor(r), c = function(d){ return new Set(fl.filter(function(f){ return f.dir === d; }).map(function(f){ return f.place; })).size; };
+    var fl = usFlows(r), c = function(d){ return new Set(fl.filter(function(f){ return f.dir === d; }).map(function(f){ return f.place; })).size; };
     return {report:r, out:c('out'), 'in':c('in')};
   });
 }
@@ -972,9 +975,10 @@ function arrow(g, a, col, size){
 }
 
 function flowsFor(y){
-  // The US report published in year y; flows hold until the next report read, never carried across a gap.
+  // The US report published in year y, plus any study dated y; flows hold only for their year, never carried across a gap.
   return D.flows.filter(function(f){ return f.report === y; });
 }
+function usFlows(y){ return flowsFor(y).filter(function(f){ return !f.source; }); }
 var lastDrawn = {};
 function drawFlows(animate){
   if(!world){ return; }
@@ -984,15 +988,16 @@ function drawFlows(animate){
   var y = S.year, srb = project(placeOf(HOME)), labels = [], now = {};
   var lineW = 4 / (globe ? 1 : 1);
 
-  function arcTo(from, to, col, w, key, info, tag, tagFrom){
+  function arcTo(from, to, col, w, key, info, tag, tagFrom, dash){
     if(!from || !to || !visible(from) || !visible(to)){ return; }
     var a = project(from), b = project(to);
     if(!a || !b || Math.hypot(a[0] - b[0], a[1] - b[1]) < 4){ return; }
     var ap = arcPath(a, b), gg = gFlow.append('g');
     var p = gg.append('path').attr('class', 'arc').attr('d', ap.d).attr('stroke', '#222').attr('stroke-width', w + 1.6).attr('opacity', .35);
     var q = gg.append('path').attr('class', 'arc').attr('d', ap.d).attr('stroke', col).attr('stroke-width', w);
+    if(dash){ q.attr('stroke-dasharray', '8 5'); p.attr('stroke-dasharray', '8 5'); }
     now[key] = 1;
-    if(animate && !lastDrawn[key]){
+    if(animate && !lastDrawn[key] && !dash){
       var len = q.node().getTotalLength();
       [p, q].forEach(function(s){ s.attr('stroke-dasharray', len + ' ' + len).attr('stroke-dashoffset', len).transition().duration(Math.min(PLAY_MS * .9, 700) / speedNow()).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0); });
     }
@@ -1001,6 +1006,20 @@ function drawFlows(animate){
     if(tag && !labels.some(function(q){ return q.t === tag; })){ var at = tagFrom ? a : b; labels.push({x:at[0], y:at[1], t:tag, col:col}); }
   }
 
+  // Onward with no named destination: a short dashed arrow from Serbia towards the EU's border, labeled once.
+  var stubs = {};
+  function euStub(col){
+    if(stubs[col] || !srb){ return; }
+    stubs[col] = 1;
+    var eu = project([16.4, 48.2]);
+    if(!eu){ return; }
+    var k = Object.keys(stubs).length - 1, end = [srb[0] + (eu[0] - srb[0]) * (.5 + k * .08), srb[1] + (eu[1] - srb[1]) * (.5 + k * .08)];
+    var ap = arcPath(srb, end), gg = gFlow.append('g');
+    gg.append('path').attr('class', 'arc').attr('d', ap.d).attr('stroke', col).attr('stroke-width', 3).attr('stroke-dasharray', '6 4');
+    arrow(gg, ap, col, 11);
+    gg.on('pointermove', function(ev){ tip(ev, '<b>' + L('Onward towards the EU') + '</b><br><span class="m">' + L('The source names no destination beyond Serbia') + '</span>'); }).on('pointerleave', function(){ tipEl.style.display = 'none'; });
+    if(!labels.some(function(q){ return q.eu; })){ labels.push({x:end[0], y:end[1], t:L('towards the EU'), col:'#444', eu:true}); }
+  }
   // Smuggling: where the people detected on the route said they were from. Width by count (square root).
   var fx = D.frontex[y];
   if(S.map.fx && fx && dirShown('fx')){
@@ -1011,18 +1030,34 @@ function drawFlows(animate){
         '<b>' + L('{c} → Western Balkan route', {c:esc(pn(n[0]))}) + '</b><br>' + L('{n} crossings detected in {y}', {n:fmt(n[1]), y:y}) + '<br><span class="m">' + L('Frontex counts detections at EU borders on the route, not people') + '</span>',
         pn(n[0]) + ' ' + fmt(n[1]), true);
     });
+    if(fx.top.length){ euStub(css('--hs')); }
   }
   // Trafficking, as each US report names the places.
-  var fl = flowsFor(y), rings = [];
+  var fl = flowsFor(y), rings = [], onward = {};
   fl.forEach(function(f){
     if(!S.map[f.dir] || !dirShown(f.dir)){ return; }
     if(S.cats[catOf(f)] === false){ return; }
+    if(f.form === 'smuggling' && !S.map.fx){ return; }
     if(f.dir === 'within'){ rings.push(f); return; }
     if(f.place === 'Neighboring countries'){ rings.push(f); return; }
-    var col = f.dir === 'out' ? css(f.form === 'sex' ? '--sex' : '--labor') : f.dir === 'in' ? css(f.basis === 'alleged' ? '--alleged' : '--inbound') : css('--migr');
-    var w = f.basis === 'alleged' || f.region ? 2.5 : f.dir === 'migrants' ? 2.5 : 4;
+    var col = f.dir === 'through' ? css(f.form === 'smuggling' ? '--hs' : '--thru') : f.dir === 'out' ? css(f.form === 'sex' ? '--sex' : '--labor') : f.dir === 'in' ? css(f.basis === 'alleged' ? '--alleged' : '--inbound') : css('--migr');
+    var w = f.basis === 'alleged' || f.basis === 'study' || f.region ? 2.5 : f.dir === 'migrants' ? 2.5 : 4;
+    var src = f.source ? '<br><span class="m">' + L('From a study, not a US report: {s}', {s:esc(f.source[0])}) + (f.dir === 'out' ? '; ' + L('Yugoslav citizens, many from Kosovo') : '') + '</span>' : '';
+    if(f.dir === 'through'){
+      var info2 = '<b>' + esc(pn(f.place)) + ' → ' + L('Serbia') + (f.to.length ? ' → ' + f.to.map(function(t){ return esc(pn(t.place)); }).join(', ') : '') + '</b><br>' + (f.form === 'smuggling' ? L('Smuggled through Serbia') : DIR_NAME.through + (f.form !== 'any' ? ', ' + FORM_NAME[f.form] : ''))
+        + (src || '<br><span class="m">' + L('US report of {y}', {y:f.report}) + '</span>');
+      arcTo(placeOf(f.topo), placeOf(HOME), col, w, 'thru' + f.form + ':' + f.place, info2, pn(f.place), true);
+      var sig = f.form + '|' + f.to.map(function(t){ return t.place; }).join(';') + '|' + (f.source ? f.source[0] : '');
+      if(!onward[sig]){
+        onward[sig] = 1;
+        if(f.to.length){ f.to.forEach(function(t){ arcTo(placeOf(HOME), placeOf(t.topo), col, w * .8, 'on' + sig + t.place, info2, pn(t.place), false, true); }); }
+        else{ euStub(col); }
+      }
+      return;
+    }
+    if(f.dir === 'migrants'){ euStub(css('--migr')); }
     var pl = placeOf(f.topo), info = '<b>' + esc(pn(f.place)) + '</b><br>' + DIR_NAME[f.dir] + (f.form !== 'any' ? ', ' + FORM_NAME[f.form] : '')
-      + '<br><span class="m">' + L('US report of {y}', {y:f.report}) + (f.basis === 'alleged' ? '; ' + L('credible allegations, not identified victims') : '') + (f.region ? '; ' + L('a region the report names, placed by hand') : '') + '</span>';
+      + (src || ('<br><span class="m">' + L('US report of {y}', {y:f.report}) + (f.basis === 'alleged' ? '; ' + L('credible allegations, not identified victims') : '') + (f.region ? '; ' + L('a region the report names, placed by hand') : '') + '</span>'));
     if(f.dir === 'out'){ arcTo(placeOf(HOME), pl, col, w, f.dir + f.form + ':' + f.place, info, pn(f.place)); }
     else{ arcTo(pl, placeOf(HOME), col, w, f.dir + f.form + ':' + f.place, info, pn(f.place), true); }
   });
@@ -1089,7 +1124,7 @@ function placeLabels(list, hub){
 // The key on the map: one row per color, with how many lines it has this year. Tap to hide or show it.
 function catOf(f){
   return f.dir === 'out' ? (f.form === 'sex' ? 'sex' : 'labor') : f.dir === 'in' ? (f.basis === 'alleged' ? 'alleged' : 'any')
-    : f.dir === 'within' ? (f.form === 'children' ? 'children' : 'wsex') : f.dir;
+    : f.dir === 'within' ? (f.form === 'children' ? 'children' : 'wsex') : f.dir === 'through' ? (f.form === 'smuggling' ? 'fx' : 'thru') : f.dir;
 }
 var KEY = [
   {id:'fx', col:'--hs', dir:'fx', short:L('Smuggling'), name:L('Smuggling: crossings by nationality')},
@@ -1099,6 +1134,7 @@ var KEY = [
   {id:'alleged', col:'--alleged', dir:'in', short:L('Allegations'), name:L('Credible allegations of forced labor in Serbia')},
   {id:'wsex', col:'--sex', dir:'within', dot:true, short:L('Sex, in Serbia'), name:L('Sex trafficking within Serbia')},
   {id:'children', col:'--kids', dir:'within', dot:true, short:L('Children, in Serbia'), name:L('Children exploited within Serbia')},
+  {id:'thru', col:'--thru', dir:'through', short:L('Through Serbia'), name:L('Trafficked through Serbia, then onward')},
   {id:'migrants', col:'--migr', dir:'migrants', short:L('Migrants'), name:L('Migrants at risk in Serbia')}
 ];
 function keyOn(k){
@@ -1150,10 +1186,10 @@ function mapText(y, fl, fx){
   if(D.profiles[y]){
     var pr = prevReport(y), key = function(f){ return f.dir + '|' + f.form + '|' + f.place; };
     if(pr){
-      var before = new Set(flowsFor(pr).map(key)), nowS = new Set(fl.map(key));
+      var us = fl.filter(function(f){ return !f.source; }), before = new Set(usFlows(pr).map(key)), nowS = new Set(us.map(key));
       var nm = function(f){ return pn(f.place) + ' (' + L(f.form === 'sex' ? 'sex' : 'labor') + ')'; };
-      var add = fl.filter(function(f){ return !before.has(key(f)) && f.dir === 'out'; }).map(nm);
-      var gone = flowsFor(pr).filter(function(f){ return !nowS.has(key(f)) && f.dir === 'out'; }).map(nm);
+      var add = us.filter(function(f){ return !before.has(key(f)) && f.dir === 'out'; }).map(nm);
+      var gone = usFlows(pr).filter(function(f){ return !nowS.has(key(f)) && f.dir === 'out'; }).map(nm);
       if(!dirShown('out')){ add = []; gone = []; }
       if(add.length){ parts.push('<b class="new">' + L('Newly named for Serbian victims:') + '</b> ' + esc(add.join(', '))); }
       if(gone.length){ parts.push('<b class="gone">' + L('No longer named:') + '</b> ' + esc(gone.join(', '))); }
@@ -1165,15 +1201,19 @@ function mapText(y, fl, fx){
   }else{
     parts.push(L('Before 2001 no yearly report on Serbia exists.'));
   }
+  var studies = Array.from(new Set(fl.filter(function(f){ return f.source; }).map(function(f){ return f.source[0]; })));
+  if(studies.length){ parts.push('<b>' + L('From studies:') + '</b> ' + esc(studies.join('; '))); }
   var ev = D.events.filter(function(e){ return +e.date.slice(0, 4) === y; });
   if(ev.length){ parts.push('<b>' + L('This year:') + '</b> ' + ev.map(function(e){ return esc(ef(e, 'title')); }).join('; ')); }
   S.dataCap = parts.filter(Boolean).join(' · ') || '&nbsp;';
   showCaption();
-  $('mapNote').innerHTML = L('Lines show where reports name places, not how many people went. Smuggling lines: width by crossings detected.') + ' ' + (fx && fx.unknown > fx.total / 3 ? '<b>' + L("{p}% of {y}'s crossings have no nationality recorded.", {p:Math.round(fx.unknown / fx.total * 100), y:y}) + '</b>' : '');
+  $('mapNote').innerHTML = L('Lines show where reports name places, not how many people went. Smuggling lines: width by crossings detected.') + ' '
+    + (fl.some(function(f){ return f.dir === 'through'; }) && dirShown('through') ? L('Dashed: where people were taken on to.') + ' ' : '')
+    + (fx && S.map.fx && dirShown('fx') ? L('Frontex counts the whole Western Balkan route, not Serbia alone.') + ' ' : '') + (fx && fx.unknown > fx.total / 3 ? '<b>' + L("{p}% of {y}'s crossings have no nationality recorded.", {p:Math.round(fx.unknown / fx.total * 100), y:y}) + '</b>' : '');
 }
 function crossOn(y, fl){
-  var pr = prevReport(y), before = pr ? new Set(flowsFor(pr).map(function(f){ return f.place; })) : new Set();
-  var f = fl.filter(function(f){ return f.dir === 'out' && !before.has(f.place) && !D.places[f.place]; })[0];
+  var pr = prevReport(y), before = pr ? new Set(usFlows(pr).map(function(f){ return f.place; })) : new Set();
+  var f = fl.filter(function(f){ return f.dir === 'out' && !f.source && !before.has(f.place) && !D.places[f.place]; })[0];
   var at = f ? placeOf(f.topo) : placeOf(HOME), p = at && project(at), c = $('cross');
   if(!p){ return; }
   c.classList.remove('on'); void c.offsetWidth;
@@ -1400,7 +1440,7 @@ function endScreen(){
     [nf(oc[2021][0]) + ' → ' + nf(oc[2025][0]), L('trafficking score out of 10, 2021 to 2025: the trap did not shrink (Index)')],
     [String(v1.n), L('victims identified in Serbia in 2024; {n} in 2009 (US reports)', {n:v0.n})],
     [L('Tier 2'), L('again in 2025, after three years on the US Watch List')],
-    [pn('Turkey'), L('the only Middle Eastern country named for sexual exploitation of Serbian women, in the reports we read')]
+    [pn('Turkey'), L('the only Middle Eastern country named for sexual exploitation of Serbian women, in the US reports')]
   ];
   var b = $('endBox');
   b.innerHTML = '<button type="button" class="x" aria-label="' + L('Close') + '">✕</button><h2 id="endT">' + L('Serbia, 1991–2026: the ride and the trap') + '</h2><div class="pts">'

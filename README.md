@@ -21,11 +21,17 @@ They also mark what Serbia, the region, the EU, the UN and the US did about it.
   The chart is also the time control. Drag or click it to change the year, or
   use the arrow keys (Home and End jump to the ends).
 - **Map (bottom).** Lines run from Serbia to each place the US report for that
-  year names: sex trafficking, forced labor, children, foreign victims found in
-  Serbia, and migrants at risk. Smuggling lines show the nationalities of the
+  year names, 2001–2025: sex trafficking, forced labor, children, foreign victims
+  found in Serbia, routes through Serbia, and migrants at risk. Smuggling lines show the nationalities of the
   people Frontex detected, with width by count.
-  - Use **All flows / Into Serbia / Out of Serbia** to filter the map, the chart
-    and the caption together.
+  - Routes **through** Serbia (purple; smuggling in blue) run origin → Serbia →
+    onward, the onward leg dashed; with no named destination, a short arrow
+    "towards the EU".
+  - Lines from studies (IOM 2001, Mavris 2002) are thinner and cite the study.
+  - Use **All flows / Serbians / Into Serbia / Through Serbia** to filter by whose
+    movement it is: Serbians abroad or within Serbia, foreigners exploited in
+    Serbia, or people taken or smuggled through it (with Frontex and migrants at
+    risk). The chart and the caption follow.
   - Press **Play** to animate the flows year by year.
 - **Full screen (⛶).** Shows only the chart and the map, with a divider to drag
   between them. Browsers that support it go to real full screen. iPhone Safari
