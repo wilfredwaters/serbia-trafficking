@@ -7,12 +7,12 @@
 <meta name="description" content="Human smuggling and human trafficking in Serbia: the Organized Crime Index scores, US trafficking reports, Frontex crossings, the interventions that tried to change them, and an animated map of where people were taken.">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
-<script src="i18n-sr.js?v=01086cd9"></script>
+<script src="i18n-sr.js?v=57fb0529"></script>
 <script src="i18n.js?v=0cb1c06b"></script>
 <script src="dock.js?v=e878be13"></script>
 <script src="search.js?v=5c9fb724"></script>
 <script src="tour.js?v=0920c887"></script>
-<script src="data.js?v=9a8957da"></script>
+<script src="data.js?v=dea4123a"></script>
 <style>
 :root{
   --bg:#fff; --fg:#1d1d1f; --muted:#5f6368; --line:#d6d6d6; --soft:#f4f5f7;
@@ -875,7 +875,7 @@ function hoverChart(ev, p){
     }
   }else if(lane === 'tier'){
     var t = TIP[yr];
-    h = '<b>' + yr + '</b><br>' + (t ? L('US report:') + ' <b>' + TIER_NAME[t.tier] + '</b>' + (t.basis === 'snippet' ? ' <span class="m">' + L('(search extract)') + '</span>' : '') : yr < 2001 ? L('No US reports before 2001') : L('Report not read'));
+    h = '<b>' + yr + '</b><br>' + (t ? L('US report:') + ' <b>' + TIER_NAME[t.tier] + '</b>' + (t.basis === 'snippet' ? ' <span class="m">' + L('(search extract)') + '</span>' : '') : yr < 2001 ? L('No US trafficking reports before 2001') : L('Report not read'));
   }else if(lane === 'pl'){
     var pc = placeCounts().filter(function(q){ return q.report === yr; })[0];
     h = '<b>' + L('US report of {y}', {y:yr}) + '</b><br>' + (pc ? (dirShown('out') ? '<span class="sw" style="background:var(--sex)"></span>' + L('{n} places named for Serbian victims abroad', {n:pc.out}) + '<br>' : '') + (dirShown('in') ? '<span class="sw" style="background:var(--inbound)"></span>' + L('{n} places foreign victims came from', {n:pc['in']}) : '') + '<br><span class="m">' + L('Regions such as "Europe" count as one place') + '</span>' : L('Report not read'));
@@ -1042,7 +1042,7 @@ function drawFlows(animate){
     if(f.place === 'Neighboring countries'){ rings.push(f); return; }
     var col = f.dir === 'through' ? css(f.form === 'smuggling' ? '--hs' : '--thru') : f.dir === 'out' ? css(f.form === 'sex' ? '--sex' : '--labor') : f.dir === 'in' ? css(f.basis === 'alleged' ? '--alleged' : '--inbound') : css('--migr');
     var w = f.basis === 'alleged' || f.basis === 'study' || f.region ? 2.5 : f.dir === 'migrants' ? 2.5 : 4;
-    var src = f.source ? '<br><span class="m">' + L('From a study, not a US report: {s}', {s:esc(f.source[0])}) + (f.dir === 'out' ? '; ' + L('Yugoslav citizens, many from Kosovo') : '') + '</span>' : '';
+    var src = f.source ? '<br><span class="m">' + L('From another source, not the US trafficking report: {s}', {s:esc(f.source[0])}) + (f.dir === 'out' && /^IOM/.test(f.source[0]) ? '; ' + L('Yugoslav citizens, many from Kosovo') : '') + '</span>' : '';
     if(f.dir === 'through'){
       var info2 = '<b>' + esc(pn(f.place)) + ' → ' + L('Serbia') + (f.to.length ? ' → ' + f.to.map(function(t){ return esc(pn(t.place)); }).join(', ') : '') + '</b><br>' + (f.form === 'smuggling' ? L('Smuggled through Serbia') : DIR_NAME.through + (f.form !== 'any' ? ', ' + FORM_NAME[f.form] : ''))
         + (src || '<br><span class="m">' + L('US report of {y}', {y:f.report}) + '</span>');
@@ -1199,10 +1199,10 @@ function mapText(y, fl, fx){
   }else if(y >= 2001){
     parts.push(y > LAST_REPORT ? L('The US report for {y} is not out yet.', {y:y}) : L('No US report text for {y} (blocked to us): no trafficking flows drawn.', {y:y}));
   }else{
-    parts.push(L('Before 2001 no yearly report on Serbia exists.'));
+    parts.push(L('No US trafficking report on Serbia before 2001.'));
   }
   var studies = Array.from(new Set(fl.filter(function(f){ return f.source; }).map(function(f){ return f.source[0]; })));
-  if(studies.length){ parts.push('<b>' + L('From studies:') + '</b> ' + esc(studies.join('; '))); }
+  if(studies.length){ parts.push('<b>' + L('Other sources:') + '</b> ' + esc(studies.join('; '))); }
   var ev = D.events.filter(function(e){ return +e.date.slice(0, 4) === y; });
   if(ev.length){ parts.push('<b>' + L('This year:') + '</b> ' + ev.map(function(e){ return esc(ef(e, 'title')); }).join('; ')); }
   S.dataCap = parts.filter(Boolean).join(' · ') || '&nbsp;';

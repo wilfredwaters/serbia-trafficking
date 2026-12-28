@@ -28,6 +28,17 @@ All files were downloaded on 28 December 2026.
   - Routes through Serbia are written `origins>onward destinations` in `data/flows.csv` and drawn
     origin → Serbia → onward (dashed). Where no onward destination is named, the line ends in a
     short arrow "towards the EU".
+- **US human rights reports** (State Department *Country Reports on Human Rights Practices*, read in full
+  from Wayback Machine copies, text in `raw/hrr/`): the reports for 1994–1998 do not mention trafficking
+  (each says forced labor "is not known to occur"); the 1993 report could not be found. The 1999 report is
+  the first to name it; 1999 and 2000 lines are drawn as other-source lines (`basis` = `study`, with the
+  report as source).
+  - 1999: the report names Russia and Ukraine as origins and Bosnia as an onward destination in the same
+    paragraph without linking them; the route Russia/Ukraine → Serbia → Bosnia joins them. "Other parts of
+    Europe" is drawn as Europe.
+  - 2000: the report does not say whether the women sent to Italy, Greece, Germany, the Netherlands and
+    France are Serbian; they are drawn as Serbians, since the paragraph is about Serbia as a source.
+    Kosovo and Western Europe as onward destinations, and China as an origin, come from its Montenegro section.
 - **Studies** (`basis` = `study` in `data/flows.csv`, and events of kind `report` by "Study"):
   - IOM, *Victims of Trafficking in the Balkans* (2001), read in full: routes through Serbia
     about 2000, and Yugoslav citizens (many from Kosovo) recognized as victims abroad in 1999–2000.
