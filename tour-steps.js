@@ -20,6 +20,8 @@ window.TOUR_STEPS = [
     act:function(){ APP.setYear(2022); APP.showYear(2022); }},
   {at:'#dirs', say:'Show all flows, only those into Serbia, or only those out of it. The chart follows.', click:true,
     act:function(){ APP.dir('out'); }},
+  {at:'#mapKey', say:'The key: tap a color to hide or show that kind of flow. The number is how many lines it has this year.',
+    act:function(){ APP.dir('all'); var t = document.getElementById('keyTog'); if(t.getAttribute('aria-expanded') !== 'true'){ t.click(); } }},
   {at:'#mtog', say:'Zoom, pan, the globe and your location, folded away until you need them.',
     act:function(){ APP.dir('all'); }},
   {at:'#fsBtn', say:'Full screen: only the chart and the map, with a bar between them to drag.'},

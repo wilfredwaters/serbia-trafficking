@@ -31,6 +31,15 @@ They also mark what Serbia, the region, the EU, the UN and the US did about it.
   between them. Browsers that support it go to real full screen. iPhone Safari
   does not, so there the page hides both panels instead. Esc or ✕ leaves.
 - **Map controls** start folded behind one button.
+- **Key (on the map).** One chip per color: smuggling, sex trafficking and forced
+  labor abroad, foreign victims in Serbia, credible allegations, sex trafficking
+  and children within Serbia, migrants at risk. Each shows how many lines it has
+  that year. Tap a chip to hide or show it, or use *Show all / none* and then tap
+  the one you want. It starts folded on a phone or a short map; the map fits below
+  it, so it never covers Serbia.
+- **Labels** try spots next to their point, then further out with a leader line.
+  They keep clear of the panels on the map, the arrowheads at Serbia and each
+  other; a label with no room is left off.
 - **The story.** *Play the story* on the opening screen runs 1991 to 2026 with
   a voice, in about six minutes in English and seven in Serbian. The voice sets
   the pace: each year waits for its line. 🔊 turns the voice off, and the lines
@@ -42,7 +51,7 @@ They also mark what Serbia, the region, the EU, the UN and the US did about it.
   folded below.
 - **Search.** One box finds events, countries, reports and narration lines. A
   narration result plays the story from that line.
-- **App tutorial.** Sixteen steps through the controls.
+- **App tutorial.** Seventeen steps through the controls.
 
 ## Data
 

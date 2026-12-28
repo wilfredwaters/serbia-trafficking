@@ -7,7 +7,7 @@
 <meta name="description" content="Human smuggling and human trafficking in Serbia: the Organized Crime Index scores, US trafficking reports, Frontex crossings, the interventions that tried to change them, and an animated map of where people were taken.">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
-<script src="i18n-sr.js?v=d531c387"></script>
+<script src="i18n-sr.js?v=47abbd36"></script>
 <script src="i18n.js?v=0cb1c06b"></script>
 <script src="dock.js?v=e878be13"></script>
 <script src="search.js?v=5c9fb724"></script>
@@ -92,6 +92,7 @@ h3{font-size:13px;margin:10px 0 4px}
 #world .arc:hover{filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
 #world .lab{font:600 16px -apple-system,"Segoe UI",Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
 #world .lead{stroke:#333;stroke-width:1;pointer-events:none}
+#world .leadDot{stroke:#fff;stroke-width:1;pointer-events:none}
 #world .ring{fill:none}
 #fsBtn{position:absolute;right:8px;top:8px;z-index:6;width:32px;height:29px;padding:0;font:700 16px/1 sans-serif;background:rgba(255,255,255,.95)}
 #mtog{position:absolute;right:46px;top:8px;z-index:6;font-size:12px;padding:5px 9px;background:rgba(255,255,255,.95)}
@@ -106,6 +107,26 @@ h3{font-size:13px;margin:10px 0 4px}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.55}}
 #mapTitle{position:absolute;left:8px;top:8px;z-index:5;font:700 13px/1.3 sans-serif;background:rgba(255,255,255,.92);padding:4px 8px;border-radius:6px;max-width:calc(100% - 190px)}
 #dirs{position:absolute;right:8px;bottom:8px;z-index:6;background:rgba(255,255,255,.95)}
+#mapKey{position:absolute;left:8px;top:40px;right:128px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:3px;pointer-events:none}
+#mapKey > *{pointer-events:auto}
+#keyTog{font-size:11.5px;padding:3px 7px;font-weight:700;background:rgba(255,255,255,.96);color:#111}
+#keyTog::after{content:" ▾"}
+#keyTog[aria-expanded="false"]::after{content:" ▸"}
+#keyTog .sws{margin-left:5px}
+#keyTog .sws i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:2px}
+#keyTog[aria-expanded="true"] .sws{display:none}
+#keyList{display:contents}
+#keyTog[aria-expanded="false"] + #keyList{display:none}
+#keyList .k{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1;padding:3px 7px;min-height:24px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.96)!important;color:#111!important;white-space:nowrap}
+#keyList .k .sw{flex:0 0 auto;width:13px;height:9px;border-radius:2px}
+#keyList .k .sw.dot{width:10px;height:10px;border-radius:50%}
+#keyList .k .n{font-weight:700;color:#666}
+#keyList .k[aria-pressed="false"]{color:#888!important;text-decoration:line-through}
+#keyList .k[aria-pressed="false"] .sw{background:#fff!important;outline:2px solid #aaa;outline-offset:-2px}
+#keyList .k.none,#keyList .k.dirOff{opacity:.55}
+#keyList .k:hover{border-color:#333}
+#keyList .kall{display:inline-flex;gap:3px;align-items:center;font-size:11px;color:#555;background:rgba(255,255,255,.96);border-radius:12px;padding:1px 3px 1px 7px}
+#keyList .kall button{font-size:11px;padding:2px 7px;background:#fff!important;color:#111!important}
 
 /* Left panel pieces */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
@@ -220,6 +241,8 @@ body.fs #fsBtn{background:#1d1d1f;color:#fff}
   #strip{flex-wrap:wrap;gap:4px 10px;padding:6px 10px}
   #caption{flex-basis:100%;max-height:4.1em;font-size:12.5px}
   #dirs{left:8px;right:auto;bottom:auto;top:52px}
+  #mapKey{top:88px;right:8px}
+  body.fs #mapKey{top:40px}
   #mapNote{right:8px}
   #dirs button{padding:4px 7px;font-size:12px}
   #ranges button{padding:3px 6px;font-size:11px}
@@ -304,6 +327,7 @@ body.fs #fsBtn{background:#1d1d1f;color:#fff}
       <span></span>
     </div>
     <svg id="cross" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="30" fill="none" stroke="#e00" stroke-width="4"/><path d="M48 2v30M48 64v30M2 48h30M64 48h30" stroke="#e00" stroke-width="4"/></svg>
+    <div id="mapKey"><button type="button" id="keyTog" aria-expanded="true" aria-controls="keyList">Key</button><div id="keyList"></div></div>
     <div id="mapNote"></div>
     <div id="endBox" hidden role="dialog" aria-labelledby="endT"></div>
   </div>
@@ -344,7 +368,7 @@ body.fs #fsBtn{background:#1d1d1f;color:#fff}
 <div class="tip" id="tip"></div>
 <div id="pop" role="dialog" aria-label="Event"></div>
 
-<script src="tour-steps.js?v=7a46a419"></script>
+<script src="tour-steps.js?v=69925618"></script>
 <script>
 'use strict';
 var D = window.DATA;
@@ -389,7 +413,7 @@ var S = {
   year: 2025, mode: 'score', range: 'all', dir: 'all', cmp: 'World average', playing: false, timer: null,
   lanes: {ht:true, hs:true, cmp:true, spread:true, tier:true, pl:true, vic:true, fx:true},
   map: {fx:true, out:true, 'in':true, within:true, migrants:true, choro:false},
-  cats: {sex:true, labor:true, children:true, alleged:true, any:true, choroHT:true},
+  cats: {sex:true, labor:true, children:true, wsex:true, alleged:true, any:true, choroHT:true},
   pinned: null
 };
 
@@ -474,7 +498,7 @@ function layers(){
     layerHtml('fx', S.map.fx, sw('--hs') + ' Smuggling: crossings by nationality (Frontex)'),
     layerHtml('out', S.map.out, 'Trafficking: Serbian victims taken abroad', [['sex', sw('--sex'), 'sexual exploitation'], ['labor', sw('--labor'), 'forced labor']]),
     layerHtml('in', S.map['in'], sw('--inbound') + ' Trafficking: foreign victims found in Serbia', [['any', sw('--inbound'), 'identified victims'], ['alleged', sw('--alleged'), 'credible allegations (thin)']]),
-    layerHtml('within', S.map.within, dot('--sex') + ' Within Serbia', [['children', dot('--kids'), 'children, mostly Roma']]),
+    layerHtml('within', S.map.within, dot('--sex') + ' Within Serbia', [['wsex', dot('--sex'), 'sexual exploitation'], ['children', dot('--kids'), 'children, mostly Roma']]),
     layerHtml('migrants', S.map.migrants, sw('--migr') + ' Migrants at risk of trafficking in Serbia'),
     layerHtml('choro', S.map.choro, 'Index change 2021–2025, all countries', [['choroHT', '', 'trafficking (off: smuggling)']])
   ].map(function(h){ return '<div>' + h + '</div>'; }).join('');
@@ -898,7 +922,15 @@ function sizeMap(){
   var r = $('mapBox').getBoundingClientRect();
   svg.attr('viewBox', '0 0 ' + r.width + ' ' + r.height);
   proj = globe ? d3.geoOrthographic().rotate(rot).clipAngle(90) : d3.geoEqualEarth();
-  proj.fitExtent([[14, 40], [r.width - 60, r.height - 40]], globe ? {type:'Sphere'} : HOME_EXTENT);
+  // The key sits below the title (and, on a phone, the flow filter); the map fits below the key.
+  // On a phone the flow filter sits at the top left, below the title however many lines it takes.
+  if(matchMedia('(max-width:700px)').matches && !document.body.classList.contains('fs')){ $('dirs').style.top = ($('mapTitle').getBoundingClientRect().bottom - r.top + 5) + 'px'; }
+  else{ $('dirs').style.top = ''; }
+  var below = 0;
+  ['mapTitle', 'dirs'].forEach(function(id){ var e = $(id).getBoundingClientRect(); if(e.width && e.left - r.left < 200 && e.top - r.top < 120){ below = Math.max(below, e.bottom - r.top); } });
+  $('mapKey').style.top = (below + 5) + 'px';
+  var top = Math.max(40, $('mapKey').getBoundingClientRect().bottom - r.top + 8);
+  proj.fitExtent([[14, top], [r.width - 60, r.height - 40]], globe ? {type:'Sphere'} : HOME_EXTENT);
   if(globe){ proj.scale(proj.scale() * zoomK); }
   path = d3.geoPath(proj);
 }
@@ -943,6 +975,7 @@ function flowsFor(y){
 var lastDrawn = {};
 function drawFlows(animate){
   if(!world){ return; }
+  setMapTitle(S.year); renderKey(flowsFor(S.year), D.frontex[S.year]);
   sizeMap(); drawLand();
   gFlow.selectAll('*').remove(); gLab.selectAll('*').remove();
   var y = S.year, srb = project(placeOf(HOME)), labels = [], now = {};
@@ -980,11 +1013,8 @@ function drawFlows(animate){
   var fl = flowsFor(y), rings = [];
   fl.forEach(function(f){
     if(!S.map[f.dir] || !dirShown(f.dir)){ return; }
-    var fc = f.form === 'sex' ? 'sex' : f.form === 'labor' ? 'labor' : f.form;
-    if(f.dir === 'out' && S.cats[fc] === false){ return; }
-    if(f.dir === 'in' && f.basis === 'alleged' && S.cats.alleged === false){ return; }
-    if(f.dir === 'in' && f.basis !== 'alleged' && S.cats.any === false){ return; }
-    if(f.dir === 'within'){ if(f.form !== 'children' || S.cats.children !== false){ rings.push(f); } return; }
+    if(S.cats[catOf(f)] === false){ return; }
+    if(f.dir === 'within'){ rings.push(f); return; }
     if(f.place === 'Neighboring countries'){ rings.push(f); return; }
     var col = f.dir === 'out' ? css(f.form === 'sex' ? '--sex' : '--labor') : f.dir === 'in' ? css(f.basis === 'alleged' ? '--alleged' : '--inbound') : css('--migr');
     var w = f.basis === 'alleged' || f.region ? 2.5 : f.dir === 'migrants' ? 2.5 : 4;
@@ -1004,36 +1034,116 @@ function drawFlows(animate){
       .on('pointerleave', function(){ tipEl.style.display = 'none'; });
   });
   if(srb){ labels.unshift({x:srb[0], y:srb[1] + 26, t:pn('Serbia'), col:'#111', fixed:true}); }
-  placeLabels(labels);
-  lastDrawn = now;
   mapText(y, fl, fx);
+  placeLabels(labels, srb);
+  lastDrawn = now;
 }
 
-// Labels: each keeps its spot if free, else steps to the nearest free row above or below with a leader; no room, it hides.
-function placeLabels(list){
-  var taken = [], W = $('mapBox').clientWidth, H = $('mapBox').clientHeight;
-  list.forEach(function(L){
-    var w = L.t.length * 8.6 + 6, h = 18;
-    for(var k = 0; k < 9; k++){
-      var dy = k === 0 ? 0 : (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 20, x0 = L.x - w / 2, y0 = L.y - 20 + dy;
-      if(x0 < 4 || x0 + w > W - 112 || y0 < 40 || y0 + h > H - 34){ continue; }
-      if(taken.some(function(r){ return x0 < r[2] && x0 + w > r[0] && y0 < r[3] && y0 + h > r[1]; })){ continue; }
-      taken.push([x0, y0, x0 + w, y0 + h]);
-      if(dy){ gLab.append('line').attr('class', 'lead').attr('x1', L.x).attr('y1', L.y).attr('x2', L.x).attr('y2', y0 + (dy < 0 ? h : 0)); }
-      gLab.append('text').attr('class', 'lab').attr('x', L.x).attr('y', y0 + 14).attr('text-anchor', 'middle').attr('fill', L.col).text(L.t);
+// Labels: each tries spots next to its point, then rings further out (away from Serbia first) with a leader.
+// Panels on the map, the arrowheads round Serbia and every other line's end are kept clear; no room, it hides.
+function placeLabels(list, hub){
+  var W = $('mapBox').clientWidth, H = $('mapBox').clientHeight, box = $('mapBox').getBoundingClientRect(), taken = [];
+  ['mapTitle', 'mapKey', 'mapNote', 'dirs', 'mtog', 'fsBtn', 'mbtns', 'strip'].forEach(function(id){
+    var e = $(id); if(!e || e.hidden){ return; }
+    var r = e.getBoundingClientRect(); if(!r.width){ return; }
+    taken.push([r.left - box.left - 3, r.top - box.top - 3, r.right - box.left + 3, r.bottom - box.top + 3]);
+  });
+  if(hub){ taken.push([hub[0] - 44, hub[1] - 40, hub[0] + 44, hub[1] + 40]); }
+  list.forEach(function(l){ if(!l.fixed){ taken.push([l.x - 3, l.y - 3, l.x + 3, l.y + 3, l]); } });
+  var hit = function(r, self){ return taken.some(function(t){ return t[4] !== self && r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1]; }); };
+  list.forEach(function(l){
+    var t = gLab.append('text').attr('class', 'lab').attr('text-anchor', 'middle').attr('fill', l.col).text(l.t);
+    var w = t.node().getComputedTextLength() + 6, h = 18, away = hub && !l.fixed ? Math.atan2(l.y - hub[1], l.x - hub[0]) : -Math.PI / 2;
+    var cands = l.fixed ? [[l.x, l.y, 0]] : [[l.x, l.y - 6 - h / 2, 0], [l.x, l.y + 6 + h / 2, 0], [l.x + 6 + w / 2, l.y, 0], [l.x - 6 - w / 2, l.y, 0]];
+    if(!l.fixed){
+      [30, 50, 74, 102, 136].forEach(function(r){
+        var ring = [];
+        for(var a = 0; a < 16; a++){
+          var ang = a / 16 * 2 * Math.PI, d = Math.abs(Math.atan2(Math.sin(ang - away), Math.cos(ang - away)));
+          ring.push([l.x + Math.cos(ang) * (r + w / 2 * Math.abs(Math.cos(ang))), l.y + Math.sin(ang) * (r * .7 + h / 2), r, d]);
+        }
+        ring.sort(function(p, q){ return p[3] - q[3]; });
+        cands = cands.concat(ring);
+      });
+    }
+    for(var k = 0; k < cands.length; k++){
+      var c = cands[k], rect = [c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2];
+      if(rect[0] < 4 || rect[2] > W - 4 || rect[1] < 4 || rect[3] > H - 4){ continue; }
+      if(!l.fixed && hit(rect, l)){ continue; }
+      taken.push(rect);
+      t.attr('x', c[0]).attr('y', c[1] + 5.5);
+      if(c[2]){
+        gLab.insert('line', ':first-child').attr('class', 'lead').attr('x1', l.x).attr('y1', l.y)
+          .attr('x2', Math.max(rect[0], Math.min(rect[2], l.x))).attr('y2', Math.max(rect[1], Math.min(rect[3], l.y)));
+        gLab.insert('circle', ':first-child').attr('class', 'leadDot').attr('cx', l.x).attr('cy', l.y).attr('r', 2.5).attr('fill', l.col);
+      }
       return;
     }
+    t.remove();
   });
 }
 
+// The key on the map: one row per color, with how many lines it has this year. Tap to hide or show it.
+function catOf(f){
+  return f.dir === 'out' ? (f.form === 'sex' ? 'sex' : 'labor') : f.dir === 'in' ? (f.basis === 'alleged' ? 'alleged' : 'any')
+    : f.dir === 'within' ? (f.form === 'children' ? 'children' : 'wsex') : f.dir;
+}
+var KEY = [
+  {id:'fx', col:'--hs', dir:'fx', short:L('Smuggling'), name:L('Smuggling: crossings by nationality')},
+  {id:'sex', col:'--sex', dir:'out', short:L('Sex trafficking'), name:L('Sex trafficking abroad')},
+  {id:'labor', col:'--labor', dir:'out', short:L('Forced labor'), name:L('Forced labor abroad')},
+  {id:'any', col:'--inbound', dir:'in', short:L('Foreign victims'), name:L('Foreign victims in Serbia')},
+  {id:'alleged', col:'--alleged', dir:'in', short:L('Allegations'), name:L('Credible allegations of forced labor in Serbia')},
+  {id:'wsex', col:'--sex', dir:'within', dot:true, short:L('Sex, in Serbia'), name:L('Sex trafficking within Serbia')},
+  {id:'children', col:'--kids', dir:'within', dot:true, short:L('Children, in Serbia'), name:L('Children exploited within Serbia')},
+  {id:'migrants', col:'--migr', dir:'migrants', short:L('Migrants'), name:L('Migrants at risk in Serbia')}
+];
+function keyOn(k){
+  if(k.id === 'fx' || k.id === 'migrants'){ return !!S.map[k.id]; }
+  return !!S.map[k.dir] && S.cats[k.id] !== false;
+}
+function keySet(k, v){
+  if(k.id === 'fx' || k.id === 'migrants'){ S.map[k.id] = v; return; }
+  S.cats[k.id] = v;
+  if(v){ S.map[k.dir] = true; }
+}
+function renderKey(fl, fx){
+  var count = {};
+  KEY.forEach(function(k){ count[k.id] = 0; });
+  count.fx = fx ? fx.top.length : 0;
+  fl.forEach(function(f){ count[catOf(f)]++; });
+  $('keyTog').innerHTML = esc(L('Key')) + '<span class="sws">' + KEY.map(function(k){ return '<i style="background:var(' + k.col + ');opacity:' + (keyOn(k) ? 1 : .25) + '"></i>'; }).join('') + '</span>';
+  $('keyList').innerHTML = KEY.map(function(k){
+    var on = keyOn(k), dirOff = !dirShown(k.dir), n = count[k.id];
+    var title = k.name + ' · ' + (dirOff ? L('Hidden by the Into/Out filter') : L('Tap to hide or show'));
+    return '<button type="button" class="k' + (n ? '' : ' none') + (dirOff ? ' dirOff' : '') + '" data-key="' + k.id + '" aria-pressed="' + on + '" title="' + esc(title) + '"'
+      + ' aria-label="' + esc(L('{name}: {n} this year', {name:k.name, n:n})) + '">'
+      + '<span class="sw' + (k.dot ? ' dot' : '') + '" style="background:var(' + k.col + ')"></span>' + esc(k.short) + '<span class="n">' + n + '</span></button>';
+  }).join('') + '<div class="kall"><span>' + esc(L('Show')) + '</span><button type="button" data-kall="1">' + esc(L('all')) + '</button><button type="button" data-kall="0">' + esc(L('none')) + '</button></div>';
+}
+$('mapKey').addEventListener('click', function(e){
+  var b = e.target.closest('[data-key]'), all = e.target.closest('[data-kall]');
+  if(e.target.closest('#keyTog')){
+    var t = $('keyTog'); t.setAttribute('aria-expanded', t.getAttribute('aria-expanded') !== 'true'); drawFlows(false); return;
+  }
+  if(b){ var k = KEY.find(function(x){ return x.id === b.getAttribute('data-key'); }); keySet(k, !keyOn(k)); }
+  else if(all){ var v = all.getAttribute('data-kall') === '1'; KEY.forEach(function(k){ keySet(k, v); }); }
+  else{ return; }
+  layers(); drawFlows(false);
+});
+// The key starts open where the map has room, folded on a phone.
+if(matchMedia('(max-width:700px)').matches || $('mapBox').clientHeight < 380){ $('keyTog').setAttribute('aria-expanded', 'false'); }
+
 // What changed since the last report read: new places and places no longer named.
 function prevReport(y){ var ks = Object.keys(D.profiles).map(Number).filter(function(r){ return r < y; }); return ks.length ? Math.max.apply(null, ks) : null; }
-function mapText(y, fl, fx){
-  var t = TIP[y], parts = [];
-  var bits = [];
+function setMapTitle(y){
+  var t = TIP[y], fx = D.frontex[y], bits = [];
   if(D.profiles[y]){ bits.push(t && t.covers ? L('US report (covers {c})', {c:covers(t.covers)}) : L('US report')); }
   if(fx){ bits.push(L('Frontex {n} crossings', {n:fmt(fx.total)})); }
   $('mapTitle').textContent = y + (bits.length ? ': ' + bits.join(' · ') : '');
+}
+function mapText(y, fl, fx){
+  var parts = [];
   if(D.profiles[y]){
     var pr = prevReport(y), key = function(f){ return f.dir + '|' + f.form + '|' + f.place; };
     if(pr){
