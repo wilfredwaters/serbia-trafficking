@@ -7,7 +7,7 @@
 <meta name="description" content="Human smuggling and human trafficking in Serbia: the Organized Crime Index scores, US trafficking reports, Frontex crossings, the interventions that tried to change them, and an animated map of where people were taken.">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
-<script src="i18n-sr.js?v=47abbd36"></script>
+<script src="i18n-sr.js?v=9f67c68c"></script>
 <script src="i18n.js?v=0cb1c06b"></script>
 <script src="dock.js?v=e878be13"></script>
 <script src="search.js?v=5c9fb724"></script>
@@ -46,6 +46,7 @@ h3{font-size:13px;margin:10px 0 4px}
 #strip{position:absolute;bottom:0;left:var(--dock-left-at,360px);right:var(--dock-right-at,360px);height:var(--stripH);box-sizing:border-box;
   padding:6px 14px;border-top:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:4px}
 #row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stepb{font-size:15px;padding:4px 9px}
 #yr{font:700 28px/1 Georgia,serif;min-width:70px}
 #yrNote{font-size:12px;color:var(--muted)}
 #caption{font-size:13px;line-height:1.35;overflow:auto;flex:1;min-width:200px;max-height:100%}
@@ -337,6 +338,8 @@ body.fs #fsBtn{background:#1d1d1f;color:#fff}
   <div id="row">
     <button type="button" id="play" aria-label="Play">▶ Play</button>
     <button type="button" id="restart" title="Start again" aria-label="Start again">⟲</button>
+    <button type="button" id="prevStop" class="stepb" title="Previous stop in the story" aria-label="Previous stop in the story">⏮</button>
+    <button type="button" id="nextStop" class="stepb" title="Next stop in the story" aria-label="Next stop in the story">⏭</button>
     <button type="button" id="narr" aria-pressed="true" title="Narration on or off" aria-label="Narration on or off">🔊</button>
     <span id="yr">2025</span>
   </div>
@@ -368,7 +371,7 @@ body.fs #fsBtn{background:#1d1d1f;color:#fff}
 <div class="tip" id="tip"></div>
 <div id="pop" role="dialog" aria-label="Event"></div>
 
-<script src="tour-steps.js?v=69925618"></script>
+<script src="tour-steps.js?v=863b1982"></script>
 <script>
 'use strict';
 var D = window.DATA;
@@ -1263,7 +1266,7 @@ $('chart').addEventListener('keydown', function(ev){
 // The first Play also runs the panel demo (dock.demo): edges swing, the strip's edge glows, once a visit.
 var speedNow = dock.speed($('play'), 1);
 function setYear(y){
-  S.year = y; $('yr').textContent = y; $('chart').setAttribute('aria-valuenow', y);
+  S.stopId = null; S.year = y; $('yr').textContent = y; $('chart').setAttribute('aria-valuenow', y);
   drawChart(); drawFlows(S.playing);
 }
 
@@ -1285,7 +1288,7 @@ function narrLang(){ return SRL ? 'sr' : 'en'; }
 function linesFor(y){ return NARR_IDS.filter(function(id){ return NARR[id].year === y && id !== 'end'; }); }
 function narrRate(){ return Math.max(0.5, Math.min(2, speedNow())); }
 function showCaption(){
-  var say = narrCur ? NARR[narrCur.id][narrLang()][0] : '';
+  var sid = narrCur ? narrCur.id : S.stopId, say = sid ? NARR[sid][narrLang()][0] : '';
   $('caption').innerHTML = (say ? '<div class="say">' + esc(say) + '</div>' : '') + '<div class="data">' + (S.dataCap || '&nbsp;') + '</div>';
   $('caption').scrollTop = 0;
 }
@@ -1354,6 +1357,24 @@ $('play').onclick = function(){
 };
 function playFrom(y){ stop(); S.queue = null; S.started = true; S.year = y - 1; playing(); tick(); }
 $('restart').onclick = function(){ playFrom(YEAR_MIN); };
+// Step through the story's stops (its narrated lines). Playing, the stop plays; paused, it shows its year and words.
+function stepStop(d){
+  var ids = NARR_IDS, cur = narrCur ? narrCur.id : S.stopId, k;
+  if(cur){ k = ids.indexOf(cur) + d; }
+  else if(d > 0){ k = ids.findIndex(function(id){ return NARR[id].year > S.year; }); if(k < 0){ k = ids.length - 1; } }
+  else{ k = -1; ids.forEach(function(id, i){ if(NARR[id].year < S.year){ k = i; } }); }
+  k = Math.max(0, Math.min(ids.length - 1, k));
+  var id = ids[k];
+  if(S.playing){ narrJump(id, 0); return; }
+  stop(); narrStop(); narrCur = null; S.queue = null; S.started = true;
+  $('endBox').hidden = true;
+  var y = Math.min(YEAR_MAX, NARR[id].year);
+  setYear(y); showYear(y);
+  S.stopId = id; showCaption();
+  if(id === 'end'){ endScreen(); }
+}
+$('prevStop').onclick = function(){ stepStop(-1); };
+$('nextStop').onclick = function(){ stepStop(1); };
 $('narr').onclick = function(){
   narrOn = !narrOn; localStorage.setItem('st-narr', narrOn ? 'on' : 'off'); this.setAttribute('aria-pressed', narrOn);
   if(!narrOn){ narrAudio.pause(); }

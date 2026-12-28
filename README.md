@@ -51,7 +51,8 @@ They also mark what Serbia, the region, the EU, the UN and the US did about it.
   folded below.
 - **Search.** One box finds events, countries, reports and narration lines. A
   narration result plays the story from that line.
-- **App tutorial.** Seventeen steps through the controls.
+- **⏮ ⏭** step back and forth through the story's narrated stops; playing, the stop plays, paused, it shows its year and words.
+- **App tutorial.** Eighteen steps through the controls.
 
 ## Data
 

@@ -313,5 +313,8 @@ window.SR = {
  "Allegations": "Navodi",
  "Sex, in Serbia": "Seksualna, u Srbiji",
  "Children, in Serbia": "Deca, u Srbiji",
- "Migrants": "Migranti"
+ "Migrants": "Migranti",
+ "Previous stop in the story": "Prethodni deo priče",
+ "Next stop in the story": "Sledeći deo priče",
+ "Step back and forth through the story, one narrated stop at a time.": "Krećite se kroz priču napred i nazad, deo po deo, kako je ispričana."
 };

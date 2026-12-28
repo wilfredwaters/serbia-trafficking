@@ -10,6 +10,7 @@ window.TOUR_STEPS = [
   {at:'#langBtn', say:'Switch between English and Serbian. The page reloads in the other language.'},
   {at:'#play', say:'Play the narrated story, year by year. Press again to pause; Play carries on from the same line.'},
   {at:'#speed', say:'Playback speed: 1, 2, 4 or half speed. Quiet years run at double speed.', click:true},
+  {at:'#nextStop', say:'Step back and forth through the story, one narrated stop at a time.'},
   {at:'#narr', say:'Turn the spoken narration on or off. Off, each line stays under the map long enough to read.'},
   {at:'#caption', say:'The narration line, then what changed in the reports this year: places newly named, places no longer named.'},
   {at:'#chart', say:'The chart is the time control: drag or click it, or use the arrow keys. Each lane is one source; the dashed line is the year on the map.',
