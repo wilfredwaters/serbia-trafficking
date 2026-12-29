@@ -351,6 +351,7 @@ window.SR = {
  "pale: caught in Serbia": "bledo: uhvaćeni u Srbiji",
  "pale: caught inside Serbia, Serbian police (ICMPD), 2000–2008": "bledo: uhvaćeni u Srbiji, srpska policija (ICMPD), 2000–2008",
  "{c} → Serbia": "{c} → Srbija",
+ "Police estimate: about 8,000 Chinese nationals used Yugoslavia as a transit route in 2000; police took 2,455 legal actions against Chinese nationals that year (ICMPD Yearbook 2001, p. 79).": "Procena policije: oko 8.000 kineskih državljana koristilo je Jugoslaviju kao tranzitnu rutu 2000; policija je te godine preduzela 2.455 pravnih mera protiv kineskih državljana (ICMPD, Godišnjak 2001, str. 79).",
  "{n} caught crossing illegally in {y}": "{n} uhvaćenih pri ilegalnom prelasku granice {y}.",
  "{n} foreigners caught crossing": "{n} uhvaćenih stranaca"
 };

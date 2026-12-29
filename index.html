@@ -7,12 +7,12 @@
 <meta name="description" content="Human smuggling and human trafficking in Serbia: the Organized Crime Index scores, US trafficking reports, Frontex crossings, the interventions that tried to change them, and an animated map of where people were taken.">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
-<script src="i18n-sr.js?v=9a463a04"></script>
+<script src="i18n-sr.js?v=babed643"></script>
 <script src="i18n.js?v=0cb1c06b"></script>
 <script src="dock.js?v=e878be13"></script>
 <script src="search.js?v=5c9fb724"></script>
 <script src="tour.js?v=0920c887"></script>
-<script src="data.js?v=a3fe8e83"></script>
+<script src="data.js?v=3f2f640e"></script>
 <style>
 :root{
   --bg:#fff; --fg:#1d1d1f; --muted:#5f6368; --line:#d6d6d6; --soft:#f4f5f7;
@@ -1032,7 +1032,7 @@ function drawFlows(animate){
     fx.top.forEach(function(n){
       var from = placeOf(n[2]);
       arcTo(from, placeOf(HOME), css('--hs'), wmax(n[1]), 'fx:' + n[2],
-        fx.icmpd ? '<b>' + L('{c} → Serbia', {c:esc(pn(n[0]))}) + '</b><br>' + L('{n} caught crossing illegally in {y}', {n:fmt(n[1]), y:y}) + '<br><span class="m">' + L('Serbian police figures, via {s}', {s:esc(fx.source[0])}) + '</span>'
+        fx.icmpd ? '<b>' + L('{c} → Serbia', {c:esc(pn(n[0]))}) + '</b><br>' + L('{n} caught crossing illegally in {y}', {n:fmt(n[1]), y:y}) + (n[3] ? '<br>' + esc(L(n[3])) : '') + '<br><span class="m">' + L('Serbian police figures, via {s}', {s:esc(fx.source[0])}) + '</span>'
           : '<b>' + L('{c} → Western Balkan route', {c:esc(pn(n[0]))}) + '</b><br>' + L('{n} crossings detected in {y}', {n:fmt(n[1]), y:y}) + '<br><span class="m">' + L('Frontex counts detections at EU borders on the route, not people') + '</span>',
         pn(n[0]) + ' ' + fmt(n[1]), true);
     });
@@ -1232,9 +1232,21 @@ function crossOn(y, fl){
 $('cross').addEventListener('animationend', function(){ this.classList.remove('on'); });
 
 // Zoom, pan and the globe. Buttons step once on a press and keep going while held (one rAF loop).
-var drag = null;
-svg.on('pointerdown', function(ev){ drag = {x:ev.clientX, y:ev.clientY, v:Object.assign({}, view), r:rot.slice()}; });
+// Phones: two fingers pinch to zoom around their midpoint; one finger pans.
+var drag = null, touches = new Map(), pinch = null;
+function pinchState(){
+  var t = Array.from(touches.values()), r = svg.node().getBoundingClientRect();
+  return {d:Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y), at:[(t[0].x + t[1].x) / 2 - r.left, (t[0].y + t[1].y) / 2 - r.top]};
+}
+svg.on('pointerdown', function(ev){
+  touches.set(ev.pointerId, {x:ev.clientX, y:ev.clientY});
+  if(touches.size === 2){ drag = null; pinch = pinchState(); return; }
+  drag = {x:ev.clientX, y:ev.clientY, v:Object.assign({}, view), r:rot.slice()};
+});
+['pointerup', 'pointercancel'].forEach(function(t){ window.addEventListener(t, function(ev){ touches.delete(ev.pointerId); if(touches.size < 2){ pinch = null; } }); });
 window.addEventListener('pointermove', function(ev){
+  if(touches.has(ev.pointerId)){ touches.set(ev.pointerId, {x:ev.clientX, y:ev.clientY}); }
+  if(pinch && touches.size === 2){ var q = pinchState(); if(pinch.d > 0 && q.d > 0){ zoomBy(q.d / pinch.d, q.at); } pinch = q; return; }
   if(!drag){ return; }
   var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
   if(globe){ rot = [drag.r[0] + dx * .3, Math.max(-80, Math.min(80, drag.r[1] - dy * .3)), 0]; }

@@ -42,6 +42,7 @@ keys = {k.strip("'") for k in keys}
 regions = {r['region'].strip() for r in csv.DictReader(open(ROOT / 'data' / 'ocindex.csv', encoding='utf-8'))}
 keys |= regions
 keys |= {r['note'] for r in csv.DictReader(open(ROOT / 'data' / 'tip.csv', encoding='utf-8')) if r['note']}
+keys |= {r['note'] for r in csv.DictReader(open(ROOT / 'data' / 'icmpd.csv', encoding='utf-8')) if r['note']}
 
 
 class Fixed(html.parser.HTMLParser):

@@ -1,109 +1,109 @@
-year,nationality,caught,edition
-2000,Total,3788,y2001
-2000,Romania,2105,y2001
-2000,Moldova,866,y2001
-2000,China,461,y2001
-2000,Ukraine,52,y2001
-2000,Turkey,49,y2001
-2000,Tunisia,37,y2001
-2000,Croatia,30,y2001
-2000,North Macedonia,30,y2001
-2000,India,24,y2001
-2000,Hungary,24,y2001
-2001,Total,1278,y2001
-2001,Romania,720,y2001
-2001,China,156,y2001
-2001,Moldova,143,y2001
-2001,Afghanistan,51,y2001
-2001,Armenia,49,y2001
-2001,Turkey,32,y2001
-2001,Ukraine,23,y2001
-2001,India,16,y2001
-2001,Bulgaria,16,y2001
-2001,Tunisia,13,y2001
-2002,Total,823,y2002
-2002,Turkey,216,y2002
-2002,Afghanistan,136,y2002
-2002,Romania,123,y2002
-2002,Iraq,104,y2002
-2002,Myanmar,55,y2002
-2002,Iran,36,y2002
-2002,Tunisia,26,y2002
-2002,Moldova,24,y2002
-2002,China,18,y2002
-2002,Bulgaria,16,y2002
-2003,Total,855,y2003
-2003,Turkey,168,y2003
-2003,Romania,159,y2003
-2003,Moldova,89,y2003
-2003,North Macedonia,79,y2003
-2003,Afghanistan,69,y2003
-2003,Iraq,67,y2003
-2003,China,25,y2003
-2003,Bosnia and Herzegovina,23,y2003
-2003,Bulgaria,19,y2003
-2003,Croatia,17,y2003
-2004,Total,1053,y2005
-2004,Albania,246,y2005
-2004,Turkey,214,y2005
-2004,Romania,162,y2005
-2004,Moldova,105,y2005
-2004,Afghanistan,85,y2005
-2004,North Macedonia,64,y2005
-2004,China,40,y2005
-2004,Bosnia and Herzegovina,19,y2005
-2004,Bulgaria,15,y2005
-2005,Total,1076,y2005
-2005,Albania,333,y2005
-2005,Turkey,197,y2005
-2005,Romania,151,y2005
-2005,Moldova,109,y2005
-2005,North Macedonia,91,y2005
-2005,Bosnia and Herzegovina,37,y2005
-2005,Bulgaria,36,y2005
-2005,Bangladesh,20,y2005
-2005,Georgia,10,y2005
-2006,Total,1270,y2006
-2006,Albania,717,y2006
-2006,Turkey,134,y2006
-2006,Romania,112,y2006
-2006,Moldova,110,y2006
-2006,North Macedonia,66,y2006
-2006,Bulgaria,22,y2006
-2006,Bosnia and Herzegovina,18,y2006
-2006,Hungary,11,y2006
-2006,Croatia,10,y2006
-2006,India,7,y2006
-2007,Total,874,y2008
-2007,Albania,332,y2008
-2007,North Macedonia,128,y2008
-2007,Turkey,78,y2008
-2007,Moldova,54,y2008
-2007,Bosnia and Herzegovina,39,y2008
-2007,Romania,38,y2008
-2007,Bulgaria,25,y2008
-2007,China,21,y2008
-2007,Georgia,17,y2008
-2007,Iraq,13,y2008
-2008,Total,753,y2009
-2008,Albania,159,y2009
-2008,North Macedonia,142,y2009
-2008,Hungary,62,y2009
-2008,Romania,56,y2009
-2008,Turkey,51,y2009
-2008,Montenegro,45,y2009
-2008,Bosnia and Herzegovina,41,y2009
-2008,Bulgaria,31,y2009
-2008,Côte d'Ivoire,19,y2009
-2008,China,18,y2009
-2009,Total,2101,y2009
-2009,Afghanistan,1265,y2009
-2009,North Macedonia,164,y2009
-2009,Albania,114,y2009
-2009,Turkey,102,y2009
-2009,Montenegro,62,y2009
-2009,Iran,48,y2009
-2009,Bulgaria,46,y2009
-2009,Romania,43,y2009
-2009,Bosnia and Herzegovina,39,y2009
-2009,Palestine,25,y2009
+year,nationality,caught,edition,note
+2000,Total,3788,y2001,
+2000,Romania,2105,y2001,
+2000,Moldova,866,y2001,
+2000,China,461,y2001,"Police estimate: about 8,000 Chinese nationals used Yugoslavia as a transit route in 2000; police took 2,455 legal actions against Chinese nationals that year (ICMPD Yearbook 2001, p. 79)."
+2000,Ukraine,52,y2001,
+2000,Turkey,49,y2001,
+2000,Tunisia,37,y2001,
+2000,Croatia,30,y2001,
+2000,North Macedonia,30,y2001,
+2000,India,24,y2001,
+2000,Hungary,24,y2001,
+2001,Total,1278,y2001,
+2001,Romania,720,y2001,
+2001,China,156,y2001,
+2001,Moldova,143,y2001,
+2001,Afghanistan,51,y2001,
+2001,Armenia,49,y2001,
+2001,Turkey,32,y2001,
+2001,Ukraine,23,y2001,
+2001,India,16,y2001,
+2001,Bulgaria,16,y2001,
+2001,Tunisia,13,y2001,
+2002,Total,823,y2002,
+2002,Turkey,216,y2002,
+2002,Afghanistan,136,y2002,
+2002,Romania,123,y2002,
+2002,Iraq,104,y2002,
+2002,Myanmar,55,y2002,
+2002,Iran,36,y2002,
+2002,Tunisia,26,y2002,
+2002,Moldova,24,y2002,
+2002,China,18,y2002,
+2002,Bulgaria,16,y2002,
+2003,Total,855,y2003,
+2003,Turkey,168,y2003,
+2003,Romania,159,y2003,
+2003,Moldova,89,y2003,
+2003,North Macedonia,79,y2003,
+2003,Afghanistan,69,y2003,
+2003,Iraq,67,y2003,
+2003,China,25,y2003,
+2003,Bosnia and Herzegovina,23,y2003,
+2003,Bulgaria,19,y2003,
+2003,Croatia,17,y2003,
+2004,Total,1053,y2005,
+2004,Albania,246,y2005,
+2004,Turkey,214,y2005,
+2004,Romania,162,y2005,
+2004,Moldova,105,y2005,
+2004,Afghanistan,85,y2005,
+2004,North Macedonia,64,y2005,
+2004,China,40,y2005,
+2004,Bosnia and Herzegovina,19,y2005,
+2004,Bulgaria,15,y2005,
+2005,Total,1076,y2005,
+2005,Albania,333,y2005,
+2005,Turkey,197,y2005,
+2005,Romania,151,y2005,
+2005,Moldova,109,y2005,
+2005,North Macedonia,91,y2005,
+2005,Bosnia and Herzegovina,37,y2005,
+2005,Bulgaria,36,y2005,
+2005,Bangladesh,20,y2005,
+2005,Georgia,10,y2005,
+2006,Total,1270,y2006,
+2006,Albania,717,y2006,
+2006,Turkey,134,y2006,
+2006,Romania,112,y2006,
+2006,Moldova,110,y2006,
+2006,North Macedonia,66,y2006,
+2006,Bulgaria,22,y2006,
+2006,Bosnia and Herzegovina,18,y2006,
+2006,Hungary,11,y2006,
+2006,Croatia,10,y2006,
+2006,India,7,y2006,
+2007,Total,874,y2008,
+2007,Albania,332,y2008,
+2007,North Macedonia,128,y2008,
+2007,Turkey,78,y2008,
+2007,Moldova,54,y2008,
+2007,Bosnia and Herzegovina,39,y2008,
+2007,Romania,38,y2008,
+2007,Bulgaria,25,y2008,
+2007,China,21,y2008,
+2007,Georgia,17,y2008,
+2007,Iraq,13,y2008,
+2008,Total,753,y2009,
+2008,Albania,159,y2009,
+2008,North Macedonia,142,y2009,
+2008,Hungary,62,y2009,
+2008,Romania,56,y2009,
+2008,Turkey,51,y2009,
+2008,Montenegro,45,y2009,
+2008,Bosnia and Herzegovina,41,y2009,
+2008,Bulgaria,31,y2009,
+2008,Côte d'Ivoire,19,y2009,
+2008,China,18,y2009,
+2009,Total,2101,y2009,
+2009,Afghanistan,1265,y2009,
+2009,North Macedonia,164,y2009,
+2009,Albania,114,y2009,
+2009,Turkey,102,y2009,
+2009,Montenegro,62,y2009,
+2009,Iran,48,y2009,
+2009,Bulgaria,46,y2009,
+2009,Romania,43,y2009,
+2009,Bosnia and Herzegovina,39,y2009,
+2009,Palestine,25,y2009,

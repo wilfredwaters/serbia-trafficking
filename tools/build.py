@@ -123,9 +123,9 @@ def icmpd():
         if r['nationality'] == 'Total':
             y['total'] = int(r['caught'])
         else:
-            y['top'].append([FX_PLAIN.get(r['nationality'], r['nationality']), int(r['caught']), TOPO.get(r['nationality'], r['nationality'])])
+            y['top'].append([FX_PLAIN.get(r['nationality'], r['nationality']), int(r['caught']), TOPO.get(r['nationality'], r['nationality'])] + ([r['note']] if r['note'] else []))
     for y, v in out.items():
-        if v['total'] is None or sum(c for _, c, _ in v['top']) > v['total']:
+        if v['total'] is None or sum(t[1] for t in v['top']) > v['total']:
             fail(f'icmpd.csv: {y} needs a Total at least the sum of its nationalities')
         v['top'].sort(key=lambda t: -t[1])
     return dict(sorted(out.items()))
