@@ -48,17 +48,21 @@ All files were downloaded on 28 December 2026.
   - Victimology Society of Serbia and OSCE, *Trafficking in People in Serbia* (2004), read in part:
     the 1990s account (including Nikolić-Ristanović's 1999 study) and case totals that have no
     years, shown as events, never as a series.
-- **`data/icmpd.csv`** comes from the Serbia chapters of the ICMPD *Yearbook on Illegal Migration, Human
-  Smuggling and Trafficking in Central and Eastern Europe* (editions for 2003, 2005, 2006, 2008 and 2009; sources
-  and pages in `data/icmpd_editions.csv`, text in `raw/icmpd/`). The figures are the Serbian Ministry of Interior's:
-  foreigners caught crossing into or through Serbia illegally, per year, with the top nationalities. They count people
-  caught inside Serbia, not detections on the whole route, so they are never added to Frontex's; the map uses them
-  only before 2009, and the chart draws them pale.
-  - Editions disagree in places: 2001 is 1,278 in the 2003 edition and 1,259 in the 2002 edition; the 2002 edition
-    lists Burma 55 where the 2003 edition lists Macedonia 55; the 2006 edition repeats the 2004 nationality table under
-    2005. The later or year-specific edition is used: 2003 for 2000–2003, 2005 for 2004–2005.
-  - The 2001 and 2004 editions could not be retrieved; the 2003 and 2005 editions cover their years.
+- **`data/icmpd.csv`** comes from the Serbia (FR Yugoslavia, then Serbia and Montenegro) chapters of the ICMPD
+  *Yearbook on Illegal Migration, Human Smuggling and Trafficking in Central and Eastern Europe* (editions 2001, 2002,
+  2003, 2005, 2006, 2008 and 2009; sources and pages in `data/icmpd_editions.csv`, text in `raw/icmpd/`). The figures
+  are the Ministry of Interior's: foreigners caught crossing the border illegally, per year, with the top
+  nationalities. They count people caught inside Serbia, not detections on the whole route, so they are never added
+  to Frontex's; the map uses them only before 2009, and the chart draws them pale.
+  - The series starts in 2000: the 2001 edition, the first with Yugoslav data, gives 2000 and 2001 only.
+  - Each year uses the edition published closest to it. The 2003 edition repeats "Macedonia" in fifth place for 2001
+    (49) and 2002 (55), where the 2001 and 2002 editions name Armenia and Burma; the earlier editions are used.
+    The 2002 edition's 2001 total (1,259) differs from the 2001 and 2003 editions (1,278); 1,278 is used.
+  - The 2006 edition repeats the 2004 nationality table under 2005; the 2005 edition is used for 2004–2005.
+  - The 2004 edition could not be retrieved; the 2003 and 2005 editions cover its years.
   - 2004–2005 exclude Serbia-Montenegro's own citizens; 2006–2009 count foreigners only.
+  - The 2001 edition also gives context not drawn: about 8,000 Chinese nationals used Yugoslavia as a transit route in
+    2000, and about 2,000 legal actions and removals were taken against Eastern European women in 2000 (1,018 in 2001).
 - **`data/events.csv`** has one row for each intervention or piece of context, each with its sources.
   Dates are given only as precisely as the source gives them.
 - **`data/places.csv`** gives a map position to regions the reports name only as regions.
