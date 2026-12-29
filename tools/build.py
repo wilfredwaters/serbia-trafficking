@@ -2,6 +2,8 @@
 
     data/ocindex.csv      GI-TOC Organized Crime Index: trafficking and smuggling scores, 193 countries x 3 editions
     data/frontex_wb.csv   Frontex: Western Balkan route detections per year and nationality
+    data/icmpd.csv        Serbian police, via the ICMPD yearbooks: foreigners caught crossing into or through Serbia
+                          illegally, per year (Total) and top nationalities, 2000-2009; data/icmpd_editions.csv cites each
     data/tip.csv          US State Department trafficking report: Serbia's tier per report year
     data/victims.csv      victims the Serbian authorities identified, per year, as the US reports give them
     data/flows.csv        places each US report names: where Serbian victims are exploited, where foreign victims
@@ -111,6 +113,24 @@ def frontex():
     return out
 
 
+def icmpd():
+    eds = {r['edition']: [r['label'] + ', pp. ' + r['pages'], r['url']] for r in rows('icmpd_editions.csv')}
+    out = {}
+    for n, r in enumerate(rows('icmpd.csv'), 2):
+        if r['edition'] not in eds:
+            fail(f'icmpd.csv line {n}: unknown edition {r["edition"]}')
+        y = out.setdefault(int(r['year']), {'total': None, 'top': [], 'source': eds[r['edition']]})
+        if r['nationality'] == 'Total':
+            y['total'] = int(r['caught'])
+        else:
+            y['top'].append([FX_PLAIN.get(r['nationality'], r['nationality']), int(r['caught']), TOPO.get(r['nationality'], r['nationality'])])
+    for y, v in out.items():
+        if v['total'] is None or sum(c for _, c, _ in v['top']) > v['total']:
+            fail(f'icmpd.csv: {y} needs a Total at least the sum of its nationalities')
+        v['top'].sort(key=lambda t: -t[1])
+    return dict(sorted(out.items()))
+
+
 def tip():
     out = []
     for n, r in enumerate(rows('tip.csv'), 2):
@@ -190,7 +210,7 @@ def serbian(body):
     if set(prof) != set(body['profiles']):
         fail(f"tip_profiles_sr.csv: reports differ from tip_profiles.csv: {sorted(set(prof) ^ set(body['profiles']))}")
     names = {r['en']: r['sr'] for r in rows('names_sr.csv')}
-    used = set(body['oc']) | {f['place'] for f in body['flows']} | {t['place'] for f in body['flows'] for t in f.get('to', [])} | {n[0] for y in body['frontex'].values() for n in y['top']}
+    used = set(body['oc']) | {f['place'] for f in body['flows']} | {t['place'] for f in body['flows'] for t in f.get('to', [])} | {n[0] for y in body['frontex'].values() for n in y['top']} | {n[0] for y in body['icmpd'].values() for n in y['top']}
     missing = sorted(used - set(names))
     if missing:
         fail(f'names_sr.csv: no Serbian for {missing}')
@@ -231,7 +251,7 @@ def main():
     places = {r['name']: {'lat': float(r['lat']), 'lon': float(r['lon']), 'kind': r['kind'], 'note': r['note']} for r in rows('places.csv')}
     profiles = {int(r['report']): r['text'] for r in rows('tip_profiles.csv')}
     t = tip()
-    body = {'oc': ocindex(), 'frontex': frontex(), 'tip': t, 'victims': victims({x['report'] for x in t}),
+    body = {'oc': ocindex(), 'frontex': frontex(), 'icmpd': icmpd(), 'tip': t, 'victims': victims({x['report'] for x in t}),
             'flows': flows(profiles, places), 'profiles': profiles, 'events': events(), 'places': places}
     body['profiles_sr'], body['names_sr'] = serbian(body)
     body['narr'] = narration()
@@ -239,7 +259,7 @@ def main():
     (ROOT / 'data.js').write_text(js, encoding='utf-8')
     stamp()
     fx = body['frontex']
-    print(f"{len(body['oc'])} countries, {len(fx)} Frontex years ({min(fx)}-{max(fx)}), {len(t)} US reports, "
+    print(f"{len(body['oc'])} countries, {len(fx)} Frontex years ({min(fx)}-{max(fx)}), {len(body['icmpd'])} ICMPD years, {len(t)} US reports, "
           f"{len(body['victims'])} victim years, {len(body['flows'])} flow ends, {len(body['events'])} events, {len(body['narr'])} narrated lines")
 
 

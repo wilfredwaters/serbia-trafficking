@@ -343,5 +343,14 @@ window.SR = {
  "towards the EU": "ka EU",
  "the only Middle Eastern country named for sexual exploitation of Serbian women, in the US reports": "jedina bliskoistočna zemlja navedena za seksualnu eksploataciju žena iz Srbije, u izveštajima Sjedinjenih Država",
  "US State Department, {y} Trafficking in Persons Report: Serbia": "Stejt department SAD, Izveštaj o trgovini ljudima {y}: Srbija",
- "Wayback Machine copy": "kopija iz Wayback Machine arhive"
+ "Wayback Machine copy": "kopija iz Wayback Machine arhive",
+ "<b>{n}</b> foreigners caught crossing into or through Serbia": "<b>{n}</b> stranaca uhvaćenih pri ilegalnom ulasku u Srbiju ili prolasku kroz nju",
+ "Before 2009, smuggling lines show the foreigners Serbian police caught crossing into or through Serbia, by nationality (ICMPD yearbooks).": "Pre 2009. linije krijumčarenja pokazuju strance koje je srpska policija uhvatila pri ilegalnom ulasku u Srbiju ili prolasku kroz nju, po državljanstvu (godišnjaci ICMPD-a).",
+ "Frontex; before 2009, pale: Serbian police via ICMPD; square-root scale so small years show": "Frontex; pre 2009, bledo: srpska policija preko ICMPD-a; skala kvadratnog korena, da se vide i male godine",
+ "Serbian police figures, via {s}": "Podaci srpske policije, preko: {s}",
+ "pale: caught in Serbia": "bledo: uhvaćeni u Srbiji",
+ "pale: caught inside Serbia, Serbian police (ICMPD), 2000–2008": "bledo: uhvaćeni u Srbiji, srpska policija (ICMPD), 2000–2008",
+ "{c} → Serbia": "{c} → Srbija",
+ "{n} caught crossing illegally in {y}": "{n} uhvaćenih pri ilegalnom prelasku granice {y}.",
+ "{n} foreigners caught crossing": "{n} uhvaćenih stranaca"
 };

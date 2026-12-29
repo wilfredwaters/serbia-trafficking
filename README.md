@@ -23,7 +23,8 @@ They also mark what Serbia, the region, the EU, the UN and the US did about it.
 - **Map (bottom).** Lines run from Serbia to each place the US report for that
   year names, 2001–2025: sex trafficking, forced labor, children, foreign victims
   found in Serbia, routes through Serbia, and migrants at risk. Smuggling lines show the nationalities of the
-  people Frontex detected, with width by count.
+  people Frontex detected, with width by count; before 2009, the foreigners Serbian
+  police caught crossing into or through Serbia (ICMPD yearbooks).
   - Routes **through** Serbia (purple; smuggling in blue) run origin → Serbia →
     onward, the onward leg dashed; with no named destination, a short arrow
     "towards the EU".

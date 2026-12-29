@@ -47,4 +47,7 @@ assert noarrow.returncode != 0 and 'origins>onward' in noarrow.stderr, noarrow.s
 nosrc = run(add_line('flows.csv', '2000,through,sex,Romania>Italy,study,'))
 assert nosrc.returncode != 0 and 'needs a source' in nosrc.stderr, nosrc.stderr
 
+short = run(add_line('icmpd.csv', '2000,Germany,9999,y2003'))
+assert short.returncode != 0 and 'Total' in short.stderr, short.stderr
+
 print('build tests pass')

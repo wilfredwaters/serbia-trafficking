@@ -48,6 +48,17 @@ All files were downloaded on 28 December 2026.
   - Victimology Society of Serbia and OSCE, *Trafficking in People in Serbia* (2004), read in part:
     the 1990s account (including Nikolić-Ristanović's 1999 study) and case totals that have no
     years, shown as events, never as a series.
+- **`data/icmpd.csv`** comes from the Serbia chapters of the ICMPD *Yearbook on Illegal Migration, Human
+  Smuggling and Trafficking in Central and Eastern Europe* (editions for 2003, 2005, 2006, 2008 and 2009; sources
+  and pages in `data/icmpd_editions.csv`, text in `raw/icmpd/`). The figures are the Serbian Ministry of Interior's:
+  foreigners caught crossing into or through Serbia illegally, per year, with the top nationalities. They count people
+  caught inside Serbia, not detections on the whole route, so they are never added to Frontex's; the map uses them
+  only before 2009, and the chart draws them pale.
+  - Editions disagree in places: 2001 is 1,278 in the 2003 edition and 1,259 in the 2002 edition; the 2002 edition
+    lists Burma 55 where the 2003 edition lists Macedonia 55; the 2006 edition repeats the 2004 nationality table under
+    2005. The later or year-specific edition is used: 2003 for 2000–2003, 2005 for 2004–2005.
+  - The 2001 and 2004 editions could not be retrieved; the 2003 and 2005 editions cover their years.
+  - 2004–2005 exclude Serbia-Montenegro's own citizens; 2006–2009 count foreigners only.
 - **`data/events.csv`** has one row for each intervention or piece of context, each with its sources.
   Dates are given only as precisely as the source gives them.
 - **`data/places.csv`** gives a map position to regions the reports name only as regions.

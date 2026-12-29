@@ -7,12 +7,12 @@
 <meta name="description" content="Human smuggling and human trafficking in Serbia: the Organized Crime Index scores, US trafficking reports, Frontex crossings, the interventions that tried to change them, and an animated map of where people were taken.">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
-<script src="i18n-sr.js?v=57fb0529"></script>
+<script src="i18n-sr.js?v=9a463a04"></script>
 <script src="i18n.js?v=0cb1c06b"></script>
 <script src="dock.js?v=e878be13"></script>
 <script src="search.js?v=5c9fb724"></script>
 <script src="tour.js?v=0920c887"></script>
-<script src="data.js?v=dea4123a"></script>
+<script src="data.js?v=36caf72b"></script>
 <style>
 :root{
   --bg:#fff; --fg:#1d1d1f; --muted:#5f6368; --line:#d6d6d6; --soft:#f4f5f7;
@@ -645,7 +645,7 @@ var LANES = [
   {id:'tier', h:0.19, title:'US trafficking tier', sub:'lower = worse; hollow = from a search extract; gaps = report not read'},
   {id:'pl', h:0.16, title:'Places the US reports name', sub:'out: where Serbian victims were taken; in: where foreign victims came from'},
   {id:'vic', h:0.15, title:'Victims identified in Serbia', sub:'US reports'},
-  {id:'fx', h:0.21, title:'Crossings detected, Western Balkan route', sub:'Frontex; square-root scale so small years show'}
+  {id:'fx', h:0.21, title:'Crossings detected, Western Balkan route', sub:'Frontex; before 2009, pale: Serbian police via ICMPD; square-root scale so small years show'}
 ];
 var PAD = {l:58, r:14, t:6, b:22}, LANE_GAP = 8;
 var x, lanes = {};
@@ -849,9 +849,14 @@ function laneFx(g, l, w){
     var f = D.frontex[k], yr = +k;
     g.append('rect').attr('x', yearX(yr) - bw / 2).attr('width', bw).attr('y', y(f.total)).attr('height', y(0) - y(f.total)).attr('fill', css('--hs')).attr('opacity', yr === 2026 ? .4 : .85);
   });
+  // Before Frontex: the foreigners Serbian police caught, paler, on the same scale (ICMPD yearbooks).
+  Object.keys(D.icmpd).filter(function(k){ return inView(+k) && !D.frontex[k]; }).forEach(function(k){
+    var c = D.icmpd[k];
+    g.append('rect').attr('x', yearX(+k) - bw / 2).attr('width', bw).attr('y', y(c.total)).attr('height', y(0) - y(c.total)).attr('fill', css('--hs')).attr('opacity', .4);
+  });
   var p = D.frontex[2015];
   g.append('text').attr('x', yearX(2015) + bw / 2 + 4).attr('y', y(p.total) + 10).attr('font-size', 11).attr('font-weight', 700).attr('fill', css('--hs')).text(L('{y}: {n}, about {d} a day', {y:2015, n:fmt(p.total), d:fmt(2100)}));
-  if(S.range === 'all'){ g.append('text').attr('x', yearX(2009) - bw).attr('y', l.y1 - 4).attr('text-anchor', 'end').attr('font-size', 10).attr('fill', '#888').text(w > 500 ? L('no Frontex data before 2009') : L('none before 2009')); }
+  if(S.range === 'all'){ g.append('text').attr('x', yearX(2009) - bw).attr('y', l.y1 - 14).attr('text-anchor', 'end').attr('font-size', 10).attr('fill', '#888').text(w > 500 ? L('pale: caught inside Serbia, Serbian police (ICMPD), 2000–2008') : L('pale: caught in Serbia')); }
 }
 
 // Tooltip for whichever lane the pointer is in: the date under the pointer and the value there.
@@ -885,7 +890,7 @@ function hoverChart(ev, p){
   }else if(lane === 'fx'){
     var f = D.frontex[yr];
     h = '<b>' + yr + '</b><br>' + (f ? L('<b>{n}</b> crossings detected', {n:fmt(f.total)}) + (yr === 2026 ? ' ' + L('(Jan–Oct)') : '') + '<br><span class="m">' + f.top.slice(0, 3).map(function(n){ return esc(pn(n[0])) + ' ' + fmt(n[1]); }).join(', ')
-      + (f.unknown ? '; ' + L('unknown {n}', {n:fmt(f.unknown)}) : '') + '</span>' : L('No Frontex data before 2009'));
+      + (f.unknown ? '; ' + L('unknown {n}', {n:fmt(f.unknown)}) : '') + '</span>' : D.icmpd[yr] ? L('<b>{n}</b> foreigners caught crossing into or through Serbia', {n:fmt(D.icmpd[yr].total)}) + '<br><span class="m">' + D.icmpd[yr].top.slice(0, 3).map(function(n){ return esc(pn(n[0])) + ' ' + fmt(n[1]); }).join(', ') + '<br>' + L('Serbian police figures, via {s}', {s:esc(D.icmpd[yr].source[0])}) + '</span>' : L('No Frontex data before 2009'));
   }else{
     h = '<b>' + when + '</b>';
   }
@@ -982,7 +987,7 @@ function usFlows(y){ return flowsFor(y).filter(function(f){ return !f.source; })
 var lastDrawn = {};
 function drawFlows(animate){
   if(!world){ return; }
-  setMapTitle(S.year); renderKey(flowsFor(S.year), D.frontex[S.year]);
+  setMapTitle(S.year); renderKey(flowsFor(S.year), fxFor(S.year));
   sizeMap(); drawLand();
   gFlow.selectAll('*').remove(); gLab.selectAll('*').remove();
   var y = S.year, srb = project(placeOf(HOME)), labels = [], now = {};
@@ -1021,13 +1026,14 @@ function drawFlows(animate){
     if(!labels.some(function(q){ return q.eu; })){ labels.push({x:end[0], y:end[1], t:L('towards the EU'), col:'#444', eu:true}); }
   }
   // Smuggling: where the people detected on the route said they were from. Width by count (square root).
-  var fx = D.frontex[y];
+  var fx = fxFor(y);
   if(S.map.fx && fx && dirShown('fx')){
-    var wmax = d3.scaleSqrt().domain([0, 90064]).range([1.5, 16]).clamp(true);
+    var wmax = fx.icmpd ? d3.scaleSqrt().domain([0, 2105]).range([1.5, 10]).clamp(true) : d3.scaleSqrt().domain([0, 90064]).range([1.5, 16]).clamp(true);
     fx.top.forEach(function(n){
       var from = placeOf(n[2]);
       arcTo(from, placeOf(HOME), css('--hs'), wmax(n[1]), 'fx:' + n[2],
-        '<b>' + L('{c} → Western Balkan route', {c:esc(pn(n[0]))}) + '</b><br>' + L('{n} crossings detected in {y}', {n:fmt(n[1]), y:y}) + '<br><span class="m">' + L('Frontex counts detections at EU borders on the route, not people') + '</span>',
+        fx.icmpd ? '<b>' + L('{c} → Serbia', {c:esc(pn(n[0]))}) + '</b><br>' + L('{n} caught crossing illegally in {y}', {n:fmt(n[1]), y:y}) + '<br><span class="m">' + L('Serbian police figures, via {s}', {s:esc(fx.source[0])}) + '</span>'
+          : '<b>' + L('{c} → Western Balkan route', {c:esc(pn(n[0]))}) + '</b><br>' + L('{n} crossings detected in {y}', {n:fmt(n[1]), y:y}) + '<br><span class="m">' + L('Frontex counts detections at EU borders on the route, not people') + '</span>',
         pn(n[0]) + ' ' + fmt(n[1]), true);
     });
     if(fx.top.length){ euStub(css('--hs')); }
@@ -1175,10 +1181,13 @@ if(matchMedia('(max-width:700px)').matches || $('mapBox').clientHeight < 380){ $
 
 // What changed since the last report read: new places and places no longer named.
 function prevReport(y){ var ks = Object.keys(D.profiles).map(Number).filter(function(r){ return r < y; }); return ks.length ? Math.max.apply(null, ks) : null; }
+// Smuggling counts for a year: Frontex from 2009; before it, the foreigners Serbian police caught crossing into or
+// through Serbia, from the ICMPD yearbooks. Never added together: different counts of different things.
+function fxFor(y){ var f = D.frontex[y], c = D.icmpd[y]; return f ? f : c ? {total:c.total, unknown:0, top:c.top, icmpd:true, source:c.source} : null; }
 function setMapTitle(y){
-  var t = TIP[y], fx = D.frontex[y], bits = [];
+  var t = TIP[y], fx = fxFor(y), bits = [];
   if(D.profiles[y]){ bits.push(t && t.covers ? L('US report (covers {c})', {c:covers(t.covers)}) : L('US report')); }
-  if(fx){ bits.push(L('Frontex {n} crossings', {n:fmt(fx.total)})); }
+  if(fx){ bits.push(fx.icmpd ? L('{n} foreigners caught crossing', {n:fmt(fx.total)}) : L('Frontex {n} crossings', {n:fmt(fx.total)})); }
   $('mapTitle').textContent = y + (bits.length ? ': ' + bits.join(' · ') : '');
 }
 function mapText(y, fl, fx){
@@ -1202,6 +1211,7 @@ function mapText(y, fl, fx){
     parts.push(L('No US trafficking report on Serbia before 2001.'));
   }
   var studies = Array.from(new Set(fl.filter(function(f){ return f.source; }).map(function(f){ return f.source[0]; })));
+  if(fx && fx.icmpd && S.map.fx && dirShown('fx')){ studies.push(fx.source[0]); }
   if(studies.length){ parts.push('<b>' + L('Other sources:') + '</b> ' + esc(studies.join('; '))); }
   var ev = D.events.filter(function(e){ return +e.date.slice(0, 4) === y; });
   if(ev.length){ parts.push('<b>' + L('This year:') + '</b> ' + ev.map(function(e){ return esc(ef(e, 'title')); }).join('; ')); }
@@ -1209,7 +1219,7 @@ function mapText(y, fl, fx){
   showCaption();
   $('mapNote').innerHTML = L('Lines show where reports name places, not how many people went. Smuggling lines: width by crossings detected.') + ' '
     + (fl.some(function(f){ return f.dir === 'through'; }) && dirShown('through') ? L('Dashed: where people were taken on to.') + ' ' : '')
-    + (fx && S.map.fx && dirShown('fx') ? L('Frontex counts the whole Western Balkan route, not Serbia alone.') + ' ' : '') + (fx && fx.unknown > fx.total / 3 ? '<b>' + L("{p}% of {y}'s crossings have no nationality recorded.", {p:Math.round(fx.unknown / fx.total * 100), y:y}) + '</b>' : '');
+    + (fx && S.map.fx && dirShown('fx') ? (fx.icmpd ? L('Before 2009, smuggling lines show the foreigners Serbian police caught crossing into or through Serbia, by nationality (ICMPD yearbooks).') : L('Frontex counts the whole Western Balkan route, not Serbia alone.')) + ' ' : '') + (fx && fx.unknown > fx.total / 3 ? '<b>' + L("{p}% of {y}'s crossings have no nationality recorded.", {p:Math.round(fx.unknown / fx.total * 100), y:y}) + '</b>' : '');
 }
 function crossOn(y, fl){
   var pr = prevReport(y), before = pr ? new Set(usFlows(pr).map(function(f){ return f.place; })) : new Set();
